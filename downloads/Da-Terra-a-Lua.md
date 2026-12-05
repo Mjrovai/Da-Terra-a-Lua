@@ -18,7 +18,7 @@ Durante a guerra federal dos Estados Unidos[^01-8], um clube muito influente est
 
 [^01-1]: Escola militar dos Estados Unidos.
 
-[^01-8]: Jules Verne escreve em 1865, no ano mesmo em que a guerra terminou, e chama “guerra federal” (guerre fédérale) ao conflito conhecido como Guerra de Secessão; “federal” é a designação pelo lado da União, coerente com a perspectiva nortista do livro. (N.T.)
+[^01-8]: Verne escreve em 1865, no ano mesmo em que a guerra terminou, e chama “guerra federal” (guerre fédérale) ao conflito conhecido como Guerra de Secessão; “federal” é a designação pelo lado da União, coerente com a perspectiva nortista do livro. (N.T.)
 
 Mas em que os americanos superaram singularmente os europeus? Foi na ciência da balística. Não que suas armas atingessem um mais alto grau de perfeição, mas ofereceram dimensões insólitas e tiveram, por conseguinte, alcances até então desconhecidos. Em tiros rasantes, mergulhantes ou de pleno encontro, em fogos oblíquos, de enfilada ou de revés, ingleses, franceses e prussianos já não têm nada a aprender; mas seus canhões, obuseiros e morteiros não são senão pistoletos de bolso ao lado dos formidáveis engenhos da artilharia americana.
 
@@ -250,7 +250,7 @@ A passeio triunfal do presidente prolongou-se pela noite. Uma verdadeira marcha 
 
 Justamente, como se ela compreendesse que se falava dela, a Lua brilhava então com uma serena magnificência, eclipsando de sua intensa irradiação os fogos circunvizinhos. Todos os Yankees dirigiam seus olhos para seu disco resplandecente; uns a saudavam com a mão, outros a chamavam dos mais doces nomes; estes a mediam com o olhar, aqueles a ameaçavam com o punho; de oito horas à meia-noite, um óptico de Jone's-Fall-street fez sua fortuna vendendo óculos. O astro das noites era observado com luneta como uma lady de alta estirpe. Os americanos o tratavam com um sem-cerimônias de proprietários. Parecia que a loura Phoebé pertencesse a esses audazes conquistadores e fizesse já parte do território da União. E, todavia, não se falava senão em enviar-lhe um projétil, jeito bem rude de entrar em relação, mesmo com um satélite, mas muito em uso entre as nações civilizadas.
 
-![O passeio a tochas.](imagens/mt06.jpg)
+![O desfile com tochas.](imagens/mt06.jpg)
 
 Meia-noite havia soado, e o entusiasmo não diminuía; mantinha-se em dose igual em todas as classes da população; o magistrado, o sábio, o comerciante, o negociante, o carregador, os homens inteligentes tanto quanto a gente “verde”[^03-17], sentiam-se comovidos em sua fibra mais delicada; tratava-se de uma empresa nacional; por isso a cidade alta, a cidade baixa, os cais banhados pelas águas do Patapsco, os navios aprisionados em suas bacias transbordavam de uma multidão ebria de alegria, de gin e de whisky; cada um conversava, perorava, discutia, disputava, aprovava, aplaudia, desde o gentleman nãochalantemente estendido no sofá dos bar-rooms diante de sua caneca de sherry-cobbler[^03-18], até o waterman que se alembicava de “quebra-peito”[^03-19] nas sombrias tavernas do Fells-Point.
 
@@ -994,7 +994,7 @@ NOTA.—Nesta discussão, o presidente Barbicane reivindica para um dos seus com
 
 Em 1847, Maynard, estudante de medicina em Boston, teve bem a ideia de empregar o colódio no tratamento das feridas, mas o colódio era conhecido desde 1846. Cabe a um francês, um espírito muito distinto, um sábio ao mesmo tempo pintor, poeta, filósofo, helenista e químico, M. Louis Menard, a honra dessa grande descoberta.—J. V.
 
-![Nicholl publicou número de cartas.](imagens/mt15.jpg)
+![Nicholl publicou inúmeras cartas.](imagens/mt15.jpg)
 
 ## X. UM INIMIGO ENTRE VINTE E CINCO MILHÕES DE AMIGOS {#cap-10 .chapter}
 
@@ -1422,7 +1422,7 @@ J.-T. Maston e o major não podiam achar-se diante desta natureza opulenta sem a
 
 Mas o presidente Barbicane, pouco sensível a essas maravilhas, tinha pressa de ir adiante; aquele país tão fértil displecia-lhe pela própria fertilidade; sem ser, a rigor, detector de águas, sentia a água sob os passos e procurava, mas em vão, os sinais de uma incontestável aridez.
 
-Contudo avançava-se; foi preciso vauar vários rios, e não sem algum perigo, pois estavam infestados de jacarés de quinze a dezoito pés de comprimento. J.-T. Maston ameaçou-os audaciosamente com o seu redoutável gancho, mas não conseguiu assustar senão os pelicanos, as marrecas, os fainços, habitantes selvagens destas margens, enquanto grandes flamingos vermelhos o olhavam com um ar estúpido.
+Contudo avançava-se; foi preciso vadear vários rios, e não sem algum perigo, pois estavam infestados de jacarés de quinze a dezoito pés de comprimento. J.-T. Maston ameaçou-os audaciosamente com o seu redoutável gancho, mas não conseguiu assustar senão os pelicanos, as marrecas, os fainços, habitantes selvagens destas margens, enquanto grandes flamingos vermelhos o olhavam com um ar estúpido.
 
 Por fim aqueles hospedes dos países úmidos desapareceram por seu turno; as árvores mais miúdas espalharam-se pelas madeixas menos espessas; alguns grupos isolados destacavam-se em meio a planícies infinitas onde passavam rebanhos de cervos sustados.
 
@@ -1450,7 +1450,7 @@ Nesse momento o sol passava ao meridiano. Barbicane, depois de alguns instantes,
 
 [^13-75]: No meridiano de Washington. A diferença com o meridiano de Paris é de 79°22'. Esta longitude é, pois, em medidas francesas, 83°25'.
 
-![Foi preciso vauar vários rios.](imagens/mt21.jpg)
+![Foi preciso vadear vários rios.](imagens/mt21.jpg)
 
 ## XIV. PICARETA E COLHER DE PEDREIRO {#cap-14 .chapter}
 
@@ -1654,7 +1654,7 @@ Eis o texto daquele despacho, que figura agora nos arquivos do Gun-Club:
 
 ## XVIII. O PASSAGEIRO DO _ATLANTA_ {#cap-18 .chapter}
 
-Se aquela nova fulminante, em vez de voar pelos fios elétricos, tivesse chegado simplesmente pelo correio e sob envelope lacrado, se os empregados franceses, irlandeses, terra-novos, americanos não tivessem estado necessariamente dentro da confiança do telégrafo, Barbicane não teria hesitado um só instante. Ter-se-ia calado por medida de prudência e para não descreditar a sua obra. Aquele telegrama podia esconder uma mistificação, vindo de um francês sobretudo. Que aparência de que um homem qualquer fosse ousado o bastante para conceber sequer a ideia de uma viagem assim? E se aquele homem existisse, não seria antes um louco a encerrar-se numa cabana, e não numa bala?
+Se aquela nova fulminante, em vez de voar pelos fios elétricos, tivesse chegado simplesmente pelo correio e sob envelope lacrado, se os empregados franceses, irlandeses, terra-novenses, americanos não tivessem estado necessariamente dentro da confiança do telégrafo, Barbicane não teria hesitado um só instante. Ter-se-ia calado por medida de prudência e para não descreditar a sua obra. Aquele telegrama podia esconder uma mistificação, vindo de um francês sobretudo. Que aparência de que um homem qualquer fosse ousado o bastante para conceber sequer a ideia de uma viagem assim? E se aquele homem existisse, não seria antes um louco a encerrar-se numa cabana, e não numa bala?
 
 Mas o despacho era conhecido, pois os aparelhos de transmissão são de sua natureza pouco discretos, e a proposta de Michel Ardan corria já pelos diversos Estados da União. Assim, Barbicane não tinha mais nenhuma razão para calar-se. Reuniu pois seus colegas presentes em Tampa-Town e, sem deixar ver seu pensamento, sem discutir o mais ou menos de crédito que merecia o telegrama, leu friamente o texto lacônico dele.
 
@@ -2180,7 +2180,7 @@ Durante mais uma hora, a busca prolongou-se. A maior parte do bosque tinha sido 
 
 — O capitão Nicholl!
 
-![Ao meio da rede, um passarinho debatia-se.](imagens/mt33.jpg)
+![No meio da teia, um passarinho debatia-se.](imagens/mt33.jpg)
 
 — Nicholl! exclamou Michel Ardan, que sentiu um violento aperto de coração.
 
@@ -2772,13 +2772,13 @@ Quantas perguntas suscitava este desfecho inesperado! Que situação grávida de
 
 Quanto a isso, uma vez conhecida a nota de Long's-Peak, houve no universo inteiro um sentimento de surpresa e de pavor. Era possível vir em socorro destes audazes habitantes da Terra? Não, sem dúvida, pois tinham-se posto fora da humanidade ao transpor os limites impostos por Deus às criaturas terrestres. Podiam obter ar durante dois meses. Tinham mantimentos para um ano. Mas depois?... Os corações mais insensíveis palpitavam a esta terrível pergunta.
 
-![Efeito da detonação](imagens/mt41.jpg)
+![Efeito da detonação.](imagens/mt41.jpg)
 
 Um só homem não queria admitir que a situação fosse desesperada. Um só tinha confiança, e era o seu amigo devotado, audaz e resolvido como eles, o bravo J.-T. Maston.
 
 Além disso, não os perdia de vista. O seu domicílio foi daqui em diante o posto de Long's-Peak, o seu horizonte, o espelho do imenso refletor. Logo que a Lua se levantava no horizonte, ela enquadrava-a no campo do telescópio, não a perdia um instante de vista e seguia-a assiduamente na sua marcha através dos espaços estelares; observava com uma eterna paciência a passagem do projétil no seu disco de prata, e verdadeiramente o digno homem restava em perpétua comunicação com os seus três amigos, dos quais não desesperava de ver um dia.
 
-![O diretor estava no seu posto](imagens/mt42.jpg)
+![O diretor estava no seu posto.](imagens/mt42.jpg)
 
 “Corresponderemos com eles, dizia ele a quem quisesse ouvi-lo, logo que as circunstâncias o permitirem. Teremos notícias deles e eles terão notícias das nossas! Além disso, eu os conheço, são homens engenhosos. Eles três levam para o espaço todos os recursos da arte, da ciência e da indústria. Com isso faz-se o que se quer, e verão que se hão de safar!”
 

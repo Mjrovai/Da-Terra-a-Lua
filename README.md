@@ -27,6 +27,6 @@
 
 ## Licença
 
-[MIT](LICENSE) © 2026 Marcelo Rovai. O texto original de Verne e as gravuras de 1868 estão em domínio público.
+[CC BY 4.0](LICENSE) © 2026 Marcelo Rovai. O texto original de Verne e as gravuras de 1868 estão em domínio público.
 
 Marcelo Rovai · [mjrovai.com](https://mjrovai.com)

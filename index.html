@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Da Terra à Lua — Júlio Verne, livro em português</title>
-<meta name="description" content="Da Terra à Lua, de Júlio Verne, em português, com as 41 gravuras de Henri de Montaut da edição Hetzel ilustrada (1868): leia on-line, ouça o audiolivro e baixe em PDF ou EPUB. Em breve: resumo narrado e a Columbiad em 3D.">
+<meta name="description" content="Da Terra à Lua, de Júlio Verne, em português, com as 41 gravuras de Henri de Montaut da edição Hetzel ilustrada (1868): leia on-line, ouça o audiolivro, baixe em PDF ou EPUB e assista ao resumo narrado. Em breve: a Columbiad em 3D.">
 <meta property="og:title" content="Da Terra à Lua — Júlio Verne">
 <meta property="og:description" content="Júlio Verne em português, com as gravuras de Montaut da edição Hetzel ilustrada (1868). Leia on-line e baixe em PDF ou EPUB.">
 <meta property="og:image" content="https://mjrovai.github.io/Da-Terra-a-Lua/img/capa.jpg">
@@ -59,6 +59,11 @@ section > p.sub{color:var(--suave);margin:0 0 1.4em;font-style:italic}
 .cartao p{margin:0 0 1.2em;flex:1}
 .cartao .acoes{margin-top:auto}
 
+/* vídeo */
+.video{position:relative;border-radius:4px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);background:#000}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.nota-video{font-size:.9em;color:var(--suave);margin-top:.8em}
+
 /* downloads */
 .downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .dl{display:flex;flex-direction:column;gap:.2em;padding:18px 20px;border:1px solid var(--borda);border-radius:4px;
@@ -98,12 +103,12 @@ footer .teaser b{font-family:'Cinzel',serif;font-style:normal;font-weight:500;le
   <div>
     <div class="autor">JÚLIO VERNE</div>
     <h1>Da Terra à Lua</h1>
-    <p class="lead">O romance completo em português, traduzido do francês da edição Hetzel ilustrada (1868), com as 41 gravuras e a carta de Henri de Montaut. Leia on-line, baixe para o seu leitor e ouça o audiolivro; em breve, o resumo narrado e a <em>Columbiad</em> em 3D.</p>
+    <p class="lead">O romance completo em português, traduzido do francês da edição Hetzel ilustrada (1868), com as 41 gravuras e a carta de Henri de Montaut. Leia on-line, baixe para o seu leitor, ouça o audiolivro e assista ao resumo narrado; em breve, a <em>Columbiad</em> em 3D.</p>
     <div class="acoes">
       <a class="btn cheio" href="ler/">Ler ou ouvir on-line</a>
       <a class="btn" href="#baixar">Baixar o livro</a>
       <a class="btn" href="#audiolivro">Audiolivro</a>
-      <a class="btn breve" href="#video">Resumo narrado <span class="eb">em breve</span></a>
+      <a class="btn" href="#video">Resumo narrado</a>
       <a class="btn breve" href="#simulador">Columbiad 3D <span class="eb">em breve</span></a>
     </div>
   </div>
@@ -204,15 +209,15 @@ footer .teaser b{font-family:'Cinzel',serif;font-style:normal;font-weight:500;le
 </section>
 
 <section id="video">
-  <h2>Resumo narrado <span class="eb-badge">Em breve</span></h2>
+  <h2>Resumo narrado</h2>
   <p class="sub">Uma viagem de nove minutos pelo livro, narrada com a voz de Marcelo Rovai (OmniVoice), sobre as gravuras de Montaut, algumas animadas.</p>
-  <div class="cartoes">
-    <div class="cartao">
-      <h3>O vídeo</h3>
-      <p>Das oficinas de Baltimore ao canhão de 900 pés enterrado em Stone's-Hill, da detonação à chegada à Lua: o livro contado em nove minutos sobre as pranchas de 1868. Em 720p no site e 1080p nas releases.</p>
-      <div class="acoes"><span class="btn breve">Em breve</span></div>
-    </div>
+  <div class="video">
+    <video controls preload="metadata" poster="video/poster.jpg" playsinline>
+      <source src="video/da-terra-a-lua-narrado-720p.mp4" type="video/mp4">
+      Seu navegador não reproduz vídeo. <a href="video/da-terra-a-lua-narrado-720p.mp4">Baixe o arquivo MP4</a>.
+    </video>
   </div>
+  <p class="nota-video">Versão em 720p. O original em 1080p pode ser baixado na <a href="https://github.com/Mjrovai/Da-Terra-a-Lua/releases/latest">página de releases</a>.</p>
 </section>
 
 <section id="explorar">
@@ -251,7 +256,7 @@ footer .teaser b{font-family:'Cinzel',serif;font-style:normal;font-weight:500;le
     <dt>Gravuras</dt><dd>Os 41 desenhos e a carta de Henri de Montaut, gravados por François Pannemaker, na edição Hetzel in-8 ilustrada (1868), reproduzidos do exemplar da University of Toronto digitalizado pelo Internet Archive (domínio público).</dd>
     <dt>Tradução</dt><dd>Do francês feita pelo agente Hermes (Nous Research), rodando o modelo Qwen4-35B-A3B da Alibaba, e revisada com o Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai.</dd>
     <dt>Capa</dt><dd>A gravura de Montaut do projétil em voo rumo à Lua (mt29).</dd>
-    <dt>Audiolivro · Resumo · Simulador</dt><dd>Narração na voz de Marcelo Rovai (OmniVoice), sob a direção dele. Vídeo-resumo e modelo 3D da Columbiad: em breve.</dd>
+    <dt>Audiolivro · Resumo · Simulador</dt><dd>Narração na voz de Marcelo Rovai (OmniVoice), sob a direção dele. Vídeo-resumo no ar em 720p (site) e 1080p (releases); a animação das gravuras foi gerada localmente com o LTX-2.5, sob a direção dele. Modelo 3D da Columbiad: em breve.</dd>
     <dt>Projeto</dt><dd>Marcelo Rovai · <a href="https://mjrovai.com">mjrovai.com</a> · <a href="https://github.com/Mjrovai/Da-Terra-a-Lua">código no GitHub</a></dd>
   </dl>
 </section>

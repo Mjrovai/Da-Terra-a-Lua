@@ -10,12 +10,12 @@
 |---|---|
 | [Ler on-line](https://mjrovai.github.io/Da-Terra-a-Lua/ler/) | Os 28 capítulos, com as gravuras no lugar da edição original e sumário clicável |
 | [EPUB](downloads/Da-Terra-a-Lua.epub) · [PDF](downloads/Da-Terra-a-Lua.pdf) · [Markdown](downloads/Da-Terra-a-Lua.md) | O livro para baixar |
+| [Resumo narrado](https://mjrovai.github.io/Da-Terra-a-Lua/#video) | Vídeo de nove minutos sobre as gravuras de Montaut, algumas animadas, na voz de Marcelo Rovai — 720p no site e 1080p nas releases |
 
 ### Em breve
 
 - **Audiolivro** — o romance inteiro na voz de Marcelo Rovai (OmniVoice), cerca de 5 a 6 horas, com player em cada capítulo do livro on-line.
 - **A Columbiad em 3D** — modelo do canhão gigante e do projétil, com painel de física para a sala de aula e o botão "Feu !".
-- **Resumo narrado** — vídeo sobre as gravuras de Montaut, algumas animadas.
 - **"A física do projétil"** — folha para imprimir, para professores.
 
 ## Como foi feito

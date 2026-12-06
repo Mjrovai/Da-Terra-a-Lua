@@ -276,7 +276,7 @@ Por isso, pode-se dizer, jamais proposta reuniu tal número de aderentes; de hes
 
 [^03-22]: Arma de bolso feita de uma baleia flexível e de uma esfera de metal.
 
-Impey Barbicane tornou-se, portanto, a partir daquele dia, um dos maiores cidadãos dos Estados Unidos, algo como o Washington da ciência, e um traço, entre outros, mostrará até onde ia aquela infidelidade subita de um povo a um homem.
+Impey Barbicane tornou-se, portanto, a partir daquele dia, um dos maiores cidadãos dos Estados Unidos, algo como o Washington da ciência, e um traço, entre outros, mostrará até onde ia aquela vassalagem súbita de um povo a um homem.
 
 Alguns dias depois da famosa sessão do Gun-Club, o diretor de uma companhia inglesa anunciou no teatro de Baltimore a representação de “_Muito barulho por nada_[^03-23].” Mas a população da cidade, vendo naquele título uma alusão blessante aos projetos do presidente Barbicane, invadiu a sala, quebrou as bancadas e obrigou o infeliz diretor a trocar seu cartaz. Este, homem de espírito, inclinando-se diante da vontade pública, substituiu a infeliz comédia por “_Como vos apraz_[^03-24],” e durante várias semanas fez receitas fenomenais.
 
@@ -286,9 +286,9 @@ Alguns dias depois da famosa sessão do Gun-Club, o diretor de uma companhia ing
 
 ## IV. A RESPOSTA DO OBSERVATÓRIO DE CAMBRIDGE {#cap-04 .chapter}
 
-Entretanto, Barbicane não perdeu um instante em meio às ovações de que era objeto. Seu primeiro cuidado foi reunir seus colegas nos escritórios do Gun-Club. Lá, após discussão, acordou-se em consultar os astrônomos sobre a parte astronomica da empresa; uma vez conhecida a resposta, discutiriam então os meios mecânicos, e nada seria negligenciado para assegurar o sucesso desta grande experiência.
+Entretanto, Barbicane não perdeu um instante em meio às ovações de que era objeto. Seu primeiro cuidado foi reunir seus colegas nos escritórios do Gun-Club. Lá, após discussão, acordou-se em consultar os astrônomos sobre a parte astronômica da empresa; uma vez conhecida a resposta, discutiriam então os meios mecânicos, e nada seria negligenciado para assegurar o sucesso desta grande experiência.
 
-Redigiu-se, pois, uma nota muito precisa, contendo perguntas especiais, e endereçou-se ao Observatório de Cambridge, em Massachusetts. Esta cidade, onde foi fundada a primeira Universidade dos Estados Unidos, é justamente famosa por seu gabinete astronomico. Lá se encontram reunidos sábios do mais alto merecimento; lá funciona a poderosa luneta que permitiu a Bond resolver a nebulosa de Andrômeda e a Clarke descobrir o satélite de Sirius. Este estabelecimento famoso justificava, pois, a todos os títulos, a confiança do Gun-Club.
+Redigiu-se, pois, uma nota muito precisa, contendo perguntas especiais, e endereçou-se ao Observatório de Cambridge, em Massachusetts. Esta cidade, onde foi fundada a primeira Universidade dos Estados Unidos, é justamente famosa por seu gabinete astronômico. Lá se encontram reunidos sábios do mais alto merecimento; lá funciona a poderosa luneta que permitiu a Bond resolver a nebulosa de Andrômeda e a Clarke descobrir o satélite de Sirius. Este estabelecimento famoso justificava, pois, a todos os títulos, a confiança do Gun-Club.
 
 Por isso, dois dias depois, sua resposta, tão ansiosamente esperada, chegava às mãos do presidente Barbicane.
 
@@ -316,15 +316,15 @@ Cambridge, 7 de outubro.
 
 “Sobre a primeira pergunta:—É possível enviar-se um projétil à Lua?
 
-“Sim, é possível enviar-se um projétil à Lua, se se conseguir animar este projétil de uma velocidade inicial de doze mil jardas por segundo. O cálculo demonstra que esta velocidade é suficiente. À medida que se se afasta da Terra, a ação da gravidade diminui na razão inversa do quadrado das distâncias, isto é, que, para uma distância três vezes maior, esta ação é nove vezes mais fraca. Em consequência, o peso da bala decrescerá rapidamente e acabará por se anular completamente no momento em que a atração da Lua fizer equilíbrio com a da Terra, isto é, aos quarenta e sete cinquenta e dois avos do trajeto. Nesse momento o projétil não pesará mais e, se transpuser esse ponto, cairá sobre a Lua pelo efeito apenas da atração lunica. A possibilidade teorica da experiência está, pois, absolutamente demonstrada; quanto à sua realização, depende unicamente da potência do engenho empregado.
+“Sim, é possível enviar-se um projétil à Lua, se se conseguir animar este projétil de uma velocidade inicial de doze mil jardas por segundo. O cálculo demonstra que esta velocidade é suficiente. À medida que se se afasta da Terra, a ação da gravidade diminui na razão inversa do quadrado das distâncias, isto é, que, para uma distância três vezes maior, esta ação é nove vezes mais fraca. Em consequência, o peso da bala decrescerá rapidamente e acabará por se anular completamente no momento em que a atração da Lua fizer equilíbrio com a da Terra, isto é, aos quarenta e sete cinquenta e dois avos do trajeto. Nesse momento o projétil não pesará mais e, se transpuser esse ponto, cairá sobre a Lua pelo efeito apenas da atração lunar. A possibilidade teórica da experiência está, pois, absolutamente demonstrada; quanto à sua realização, depende unicamente da potência do engenho empregado.
 
 “Sobre a segunda pergunta:—Qual é a distância exata que separa a Terra de seu satélite?
 
-“A Lua não descreve em torno da Terra uma circunferência, mas sim uma elipse da qual nosso globo ocupa um dos focos; daí a consequência de que a Lua se encontra ora mais próxima da Terra, ora mais distante, ou, em termos astronomicos, ora em seu apogeu, ora em seu perigeu. Ora, a diferença entre sua maior e sua menor distância é, no caso, bastante considerável para que não se deva negligenciá-la. De fato, em seu apogeu, a Lua está a duzentas e quarenta e sete mil quinhentas e cinquenta e duas milhas (—99.640 léguas de 4 quilômetros), e em seu perigeu a apenas duzentas e dezoito mil seiscentas e cinquenta e sete milhas (—88.010 léguas), o que faz uma diferença de vinte e oito mil oitocentas e noventa e cinco milhas (—11.630 léguas), ou mais de um nono do percurso. Deve-se, pois, tomar como base dos cálculos a distância perigeana da Lua.
+“A Lua não descreve em torno da Terra uma circunferência, mas sim uma elipse da qual nosso globo ocupa um dos focos; daí a consequência de que a Lua se encontra ora mais próxima da Terra, ora mais distante, ou, em termos astronômicos, ora em seu apogeu, ora em seu perigeu. Ora, a diferença entre sua maior e sua menor distância é, no caso, bastante considerável para que não se deva negligenciá-la. De fato, em seu apogeu, a Lua está a duzentas e quarenta e sete mil quinhentas e cinquenta e duas milhas (—99.640 léguas de 4 quilômetros), e em seu perigeu a apenas duzentas e dezoito mil seiscentas e cinquenta e sete milhas (—88.010 léguas), o que faz uma diferença de vinte e oito mil oitocentas e noventa e cinco milhas (—11.630 léguas), ou mais de um nono do percurso. Deve-se, pois, tomar como base dos cálculos a distância perigeana da Lua.
 
 “Sobre a terceira pergunta:—Qual será a duração do trajeto do projétil a que tiver sido imprimida uma velocidade inicial suficiente e, por conseguinte, em que momento se deverá lançá-lo para que encontre a Lua em ponto determinado?
 
-“Se a bala conservasse indefinidamente a velocidade inicial de doze mil jardas por segundo que lhe houver sido imprimida em sua partida, ela levaria apenas cerca de nove horas para chegar a seu destino; mas, como esta velocidade inicial irá continuamente decrescendo, consta, feito todo o cálculo, de que o projétil empregará trezentas mil segundos, ou oitenta e três horas e vinte minutos, para atingir o ponto onde as atrações terrestre e lunica se fazem equilíbrio, e desse ponto cairá sobre a Lua em cinquenta mil segundos, ou treze horas cinquenta e três minutos e vinte segundos. Convirá, pois, lançá-lo noventa e sete horas treze minutos e vinte segundos antes da chegada da Lua ao ponto visado.
+“Se a bala conservasse indefinidamente a velocidade inicial de doze mil jardas por segundo que lhe houver sido imprimida em sua partida, ela levaria apenas cerca de nove horas para chegar a seu destino; mas, como esta velocidade inicial irá continuamente decrescendo, consta, feito todo o cálculo, de que o projétil empregará trezentas mil segundos, ou oitenta e três horas e vinte minutos, para atingir o ponto onde as atrações terrestre e lunar se fazem equilíbrio, e desse ponto cairá sobre a Lua em cinquenta mil segundos, ou treze horas cinquenta e três minutos e vinte segundos. Convirá, pois, lançá-lo noventa e sete horas treze minutos e vinte segundos antes da chegada da Lua ao ponto visado.
 
 “Sobre a quarta pergunta:—Em que momento preciso se apresentará a Lua na posição mais favorável para ser atingida pelo projétil?
 
@@ -354,7 +354,7 @@ Cambridge, 7 de outubro.
 
 “Os membros do Gun-Club devem, pois, começar sem demora as obras exigidas por tamanha empresa e estar prontos para operar no momento determinado, pois, se deixassem passar essa data de 4 de dezembro, só voltariam a encontrar a Lua nas mesmas condições de perigeu e zênite depois de dezoito anos e onze dias.
 
-“A diretoria do Observatório de Cambridge põe-se inteiramente à disposição deles para as questões de astronomia teorica e, pela presente, junta suas felicitações às de toda a América.
+“A diretoria do Observatório de Cambridge põe-se inteiramente à disposição deles para as questões de astronomia teórica e, pela presente, junta suas felicitações às de toda a América.
 
 “Pela diretoria:
 
@@ -1358,7 +1358,7 @@ Barbicane sentiu o coração bater-lhe com violência ao pisar o solo floridiano
 
 — Senhores, disse então Barbicane, não temos tempo a perder, e amanhã mesmo montaremos a cavalo para reconhecer o país.
 
-No momento em que Barbicane havia chegado, os três mil habitantes de Tampa-Town tinham ido ao seu encontro, honra bem devida ao presidente do Gun-Club, que os favorecera com a sua escolha. Receberam-no em meio a aclamações formidáveis; mas Barbicane esquivou-se a toda ovacão, entrou num quarto do hotel _Franklin_ e não quis receber ninguém. O ofício de homem célebre não lhe assentava decididamente.
+No momento em que Barbicane havia chegado, os três mil habitantes de Tampa-Town tinham ido ao seu encontro, honra bem devida ao presidente do Gun-Club, que os favorecera com a sua escolha. Receberam-no em meio a aclamações formidáveis; mas Barbicane esquivou-se a toda ovação, entrou num quarto do hotel _Franklin_ e não quis receber ninguém. O ofício de homem célebre não lhe assentava decididamente.
 
 No dia seguinte, 23 de outubro, pequenos cavalos de raça espanhola, plenos de vigor e de fogo, panicavam sob as suas janelas. Mas, em vez de quatro, havia cinquenta, com os seus cavaleiros. Barbicane desceu, acompanhado dos seus três companheiros, e estranhou, antes de mais nada, achar-se em meio de tal cavalcada. Observou, além disso, que cada cavaleiro levava uma carabina em bandoleira e pistolas nos canos das botas. A razão de tal dispêndio de forças foi-lhe dada logo por um jovem floridense, que lhe disse:
 
@@ -1424,7 +1424,7 @@ Mas o presidente Barbicane, pouco sensível a essas maravilhas, tinha pressa de 
 
 Contudo avançava-se; foi preciso vadear vários rios, e não sem algum perigo, pois estavam infestados de jacarés de quinze a dezoito pés de comprimento. J.-T. Maston ameaçou-os audaciosamente com o seu redoutável gancho, mas não conseguiu assustar senão os pelicanos, as marrecas, os fainços, habitantes selvagens destas margens, enquanto grandes flamingos vermelhos o olhavam com um ar estúpido.
 
-Por fim aqueles hospedes dos países úmidos desapareceram por seu turno; as árvores mais miúdas espalharam-se pelas madeixas menos espessas; alguns grupos isolados destacavam-se em meio a planícies infinitas onde passavam rebanhos de cervos sustados.
+Por fim aqueles hóspedes dos países úmidos desapareceram por seu turno; as árvores mais miúdas espalharam-se pelas madeixas menos espessas; alguns grupos isolados destacavam-se em meio a planícies infinitas onde passavam rebanhos de cervos sustados.
 
 — Enfim! exclamou Barbicane, erguendo-se nos estribos, eis aqui a região dos pinheiros!
 
@@ -1814,7 +1814,7 @@ Ninguém pareceu pôr em dúvida esta afirmação de Michel Ardan.
 
 A assembleia, embora muito entusiasmada em favor do herói francês, ficou um pouco interdita diante desta audaciosa teoria. Michel Ardan pareceu compreendê-la.
 
-— Não parecem convencidos, meus bravos hospedes, retomou ele com um sorriso amável. Pois bem! raciocinemos um pouco. Vocês sabem quanto tempo seria preciso a um trem expresso para atingir a Lua? Trezentos dias. Não mais. Um trajeto de oitenta e seis mil quatrocentas e dez léguas, mas que é isso? Nem mesmo nove vezes a volta da Terra, e não há marinheiros nem viajantes um pouco despertos que não tenham feito mais caminho durante sua existência. Pensem pois que não estarei senão noventa e sete horas em viagem! Ah! Imaginem que a Lua está distante da Terra e que é preciso olhar duas vezes antes de tentar a aventura! Mas que diriam pois se se tratasse de ir a Netuno, que gravita a um bilhão, cento e quarenta e sete milhões de léguas do Sol! Eis uma viagem que pouca gente poderia fazer, se custasse somente cinco soldos por quilômetro! O barão de Rothschild mesmo, com seu bilhão, não teria com que pagar seu lugar, e faltando-lhe cento e quarenta e sete milhões, ficaria em caminho!
+— Não parecem convencidos, meus bravos hóspedes, retomou ele com um sorriso amável. Pois bem! raciocinemos um pouco. Vocês sabem quanto tempo seria preciso a um trem expresso para atingir a Lua? Trezentos dias. Não mais. Um trajeto de oitenta e seis mil quatrocentas e dez léguas, mas que é isso? Nem mesmo nove vezes a volta da Terra, e não há marinheiros nem viajantes um pouco despertos que não tenham feito mais caminho durante sua existência. Pensem pois que não estarei senão noventa e sete horas em viagem! Ah! Imaginem que a Lua está distante da Terra e que é preciso olhar duas vezes antes de tentar a aventura! Mas que diriam pois se se tratasse de ir a Netuno, que gravita a um bilhão, cento e quarenta e sete milhões de léguas do Sol! Eis uma viagem que pouca gente poderia fazer, se custasse somente cinco soldos por quilômetro! O barão de Rothschild mesmo, com seu bilhão, não teria com que pagar seu lugar, e faltando-lhe cento e quarenta e sete milhões, ficaria em caminho!
 
 Esta maneira de argumentar pareceu muito agradar à assembleia; além disso Michel Ardan, cheio de seu assunto, lançava-se a corpo perdido com um entusiasmo superbo; sentia-se ávidamente ouvido, e retomou com uma admirável segurança:
 
@@ -2378,7 +2378,7 @@ Dois dias depois, Michel Ardan recebeu uma mensagem do presidente da União, hon
 
 A exemplo do seu cavaleiresco compatriota o marquês de La Fayette, o governo-lhe decerniu o título de cidadão dos Estados Unidos da América.
 
-## XXIII. O WAGON-PROJECTILE {#cap-23 .chapter}
+## XXIII. O _WAGON-PROJECTILE_ {#cap-23 .chapter}
 
 Após a conclusão da célebre Columbiad, o interesse público voltou-se imediatamente para o projétil, esse novo veículo destinado a transportar através do espaço os três audazes aventureiros. Ninguém havia esquecido que, por seu despacho de 30 de setembro, Michel Ardan pedia uma modificação nos planos adotados pelos membros do Comitê.
 
@@ -2386,7 +2386,7 @@ O presidente Barbicane pensava então, com razão, que a forma do projétil impo
 
 Novos planos foram, portanto, enviados à casa Breadwill et Cie, de Albany, com recomendação de executá-los sem demora. O projétil, assim modificado, foi fundido em 2 de novembro e expedido imediatamente para Stone's-Hill pelas ferrovias do leste.
 
-No dia 10, chegou sem acidente ao lugar de seu destino. Michel Ardan, Barbicane e Nicholl esperavam com a mais viva impaciência “este wagon-projectile” no qual deviam embarcar para voar à descoberta de um novo mundo.
+No dia 10, chegou sem acidente ao lugar de seu destino. Michel Ardan, Barbicane e Nicholl esperavam com a mais viva impaciência “este _wagon-projectile_[^23-96]” no qual deviam embarcar para voar à descoberta de um novo mundo.
 
 Convém confessa-lo: era uma magnífica peça de metal, um produto metalúrgico que fazia a maior honra ao gênio industrial dos americanos. Obtivera-se pela primeira vez alumínio em massa tão considerável, o que podia ser justamente olhado como um resultado prodigioso. Este precioso projétil reluzia aos raios do sol. A vê-lo com suas formas imponentes e encimado por seu chapéu cônico, ter-se-ia tomado de graça por uma dessas grossas torres em forma de pepper-pot, que os arquitetos da idade média penduravam no ângulo dos castelos-fortes. Só lhe faltavam almeidas e uma girândola.
 
@@ -2414,7 +2414,7 @@ Convém confessa-lo: era uma magnífica peça de metal, um produto metalúrgico 
 
 — Não tentarei nem sequer, meu valente artista.
 
-— Mas ao menos, retomou Michel Ardan, já que o exterior de nosso wagon-projectile deixa a desejar, permitam-me mobiliá-lo à vontade, e com todo o luxo que convém a embaixadores da Terra!
+— Mas ao menos, retomou Michel Ardan, já que o exterior de nosso _wagon-projectile_ deixa a desejar, permitam-me mobiliá-lo à vontade, e com todo o luxo que convém a embaixadores da Terra!
 
 — A esse respeito, meu bravo Michel, respondeu Barbicane, agirás à tua fantasia, e te deixaremos fazer à tua maneira.
 
@@ -2438,7 +2438,7 @@ Entrava-se nessa torre de metal por uma estreita abertura praticada nas paredes 
 
 Mas não bastava ir; era preciso ver durante o caminho. Nada foi mais fácil. De fato, sob o acolchoamento achavam-se quatro olhais de vidro lenticular de forte espessura: dois abertos na parede circular do projétil; um na sua parte inferior e um quarto em seu chapéu cônico. Os viajantes estariam, portanto, em caso de observar, durante seu percurso, a Terra que abandonavam, a Lua de que se aproximavam e os espaços estrelados do céu. Somente esses olhais eram protegidos contra os choques da partida por placas solidamente encaixadas, que era fácil rejeitar para fora desenroscando porcas interiores. Dessa maneira, o ar contido no projétil não podia escapar, e as observações tornavam-se possíveis.
 
-Todos esses mecanismos, admiravelmente estabelecidos, funcionavam com a maior facilidade, e os engenheiros não se mostravam menos inteligentes nos arranjos do wagon-projectile.
+Todos esses mecanismos, admiravelmente estabelecidos, funcionavam com a maior facilidade, e os engenheiros não se mostravam menos inteligentes nos arranjos do _wagon-projectile_.
 
 Recipientes solidamente fixados destinavam-se a conter a água e os víveres necessários aos três viajantes; estes podiam mesmo prover-se de fogo e de luz por meio de gás armazenado em um recipente especial sob uma pressão de várias atmosferas. Bastava girar uma torneira, e durante seis dias esse gás devia iluminar e aquecer esse confortável veículo. Vê-se que nada faltava das coisas essenciais à vida e mesmo ao bem-estar. Além disso, graças aos instintos de Michel Ardan, o agradável juntou-se ao útil sob a forma de objetos de arte; ele teria feito de seu projétil um verdadeiro ateliê de artista, se o espaço não lhe houvesse faltado. A propósito, equivocar-se-ia quem supusesse que três pessoas deveriam encontrar-se apertadas nessa torre de metal. Ela tinha uma superfície de cinquenta e quatro pés quadrados, mais ou menos, por dez pés de altura, o que permitia a seus hóspedes certa liberdade de movimento. Não estariam mais à vontade do que no mais confortável dos wagons americanos.
 
@@ -2475,6 +2475,8 @@ Em 20 de novembro, às seis horas em ponto, a placa foi retirada; os amigos de J
 Pouco depois, o secretário do Gun-Club apareceu no cume do cone, em atitude triunfante.
 
 Tinha engordado!
+
+[^23-96]: Em francês, _wagon-projectile_ — o projétil em forma de vagão ferroviário. (N.T.)
 
 ## XXIV. O TELESCÓPIO DAS MONTANHAS ROCHOSAS {#cap-24 .chapter}
 
@@ -2558,7 +2560,7 @@ No dia 28 de novembro, as oitocentas cartuchas estavam dispostas ao fundo da Col
 
 Por fim, como há um deus para os artilheiros, nada estourou, e a carga foi levada a bom termo. A terceira aposta do capitão Nicholl estava, pois, muito arriscada. Restava introduzir o projétil na Columbiad e colocá-lo sobre a espessa camada de algodão-pólvora.
 
-Mas, antes de proceder àquela operação, os objetos necessários à viagem foram dispostos com ordem no wagon-projectile. Eram em bastante número, e, se se tivesse deixado fazer Michel Ardan, logo teriam ocupado todo o espaço reservado aos viajantes. Não se figura o que aquele amável francês queria levar para a Lua. Uma verdadeira pacotilha de inutilidades. Mas Barbicane interveio, e foi preciso reduzir-se ao estritamente necessário.
+Mas, antes de proceder àquela operação, os objetos necessários à viagem foram dispostos com ordem no _wagon-projectile_. Eram em bastante número, e, se se tivesse deixado fazer Michel Ardan, logo teriam ocupado todo o espaço reservado aos viajantes. Não se figura o que aquele amável francês queria levar para a Lua. Uma verdadeira pacotilha de inutilidades. Mas Barbicane interveio, e foi preciso reduzir-se ao estritamente necessário.
 
 Vários termômetros, barômetros e lunetas foram dispostos no baú dos instrumentos.
 
@@ -2576,7 +2578,7 @@ Michel Ardan teria querido levar para a sua expedição um certo número de anim
 
 — Não — dizia ele a Barbicane —, mas algumas bestas de carga, boi ou vaca, jumento ou cavalo, ficariam bem na paisagem e nos seriam de grande utilidade.
 
-— Concordo — respondia o presidente do Gun-Club —, meu caro Ardan, mas nosso wagon-projectile não é a arca de Noé. Não tem nem a capacidade nem a destinação. Assim, fiquemos dentro dos limites do possível.
+— Concordo — respondia o presidente do Gun-Club —, meu caro Ardan, mas nosso _wagon-projectile_ não é a arca de Noé. Não tem nem a capacidade nem a destinação. Assim, fiquemos dentro dos limites do possível.
 
 Por fim, depois de longas discussões, convencionou-se que os viajantes se contentariam em levar uma excelente cadela de caça pertencente a Nicholl e um vigoroso terra-nova de força prodigiosa. Várias caixas das sementes mais úteis foram postas ao número dos objetos indispensáveis. Se se tivesse deixado fazer Michel Ardan, teria levado também alguns sacos de terra para ali semear. Em todo caso, pegou uma dúzia de arbustos que foram cuidadosamente envolvidos em uma estoja de palha e colocados em um canto do projétil.
 
@@ -2604,7 +2606,7 @@ O enorme obus foi levado ao cume de Stone's-Hill. Ali, guindastes poderosos o ag
 
 Foi um momento palpitante. Se as correntes viessem a romper-se sob aquele peso enorme, a queda de tamanha massa teria determinado certamente a inflamação do algodão-pólvora.
 
-Felizmente nada disso aconteceu, e algumas horas mais tarde, o wagon-projectile, descido suavemente na alma do canhão, repousava sobre sua camada de piroxilina, um verdadeiro edredom fulminante. Sua pressão não teve outro efeito senão o de apertar mais fortemente a carga da Columbiad.
+Felizmente nada disso aconteceu, e algumas horas mais tarde, o _wagon-projectile_, descido suavemente na alma do canhão, repousava sobre sua camada de piroxilina, um verdadeiro edredom fulminante. Sua pressão não teve outro efeito senão o de apertar mais fortemente a carga da Columbiad.
 
 — Perdi, disse o capitão, entregando ao presidente Barbicane uma soma de três mil dólares.
 

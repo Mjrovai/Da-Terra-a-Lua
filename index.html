@@ -102,7 +102,7 @@ footer .teaser b{font-family:'Cinzel',serif;font-style:normal;font-weight:500;le
     <div class="acoes">
       <a class="btn cheio" href="ler/">Ler ou ouvir on-line</a>
       <a class="btn" href="#baixar">Baixar o livro</a>
-      <a class="btn breve" href="#audiolivro">Audiolivro <span class="eb">em breve</span></a>
+      <a class="btn" href="#audiolivro">Audiolivro</a>
       <a class="btn breve" href="#video">Resumo narrado <span class="eb">em breve</span></a>
       <a class="btn breve" href="#simulador">Columbiad 3D <span class="eb">em breve</span></a>
     </div>
@@ -110,20 +110,97 @@ footer .teaser b{font-family:'Cinzel',serif;font-style:normal;font-weight:500;le
 </header>
 
 <section id="audiolivro">
-  <h2>Audiolivro <span class="eb-badge">Em breve</span></h2>
-  <p class="sub">O romance inteiro em português, na voz de Marcelo Rovai: abertura e 28 capítulos, cerca de 5 a 6 horas.</p>
-  <div class="cartoes">
-    <div class="cartao">
-      <h3>Ouvir on-line</h3>
-      <p>No livro on-line, cada capítulo terá um botão <b>▶ Ouvir este capítulo</b>, com um player que lembra onde você parou, avança sozinho para o capítulo seguinte, muda a velocidade e funciona no celular.</p>
-      <div class="acoes"><span class="btn breve">Em breve</span></div>
-    </div>
-    <div class="cartao">
-      <h3>Baixar</h3>
-      <p>Para ouvir sem internet, no Apple Livros, num app de audiolivros ou em qualquer player de música: um arquivo <b>M4B</b> com capítulos ou os <b>MP3</b> capítulo a capítulo.</p>
-      <div class="acoes"><span class="btn breve">Em breve</span></div>
-    </div>
+  <h2>Audiolivro</h2>
+  <p class="sub">O romance inteiro em português, na voz de Marcelo Rovai: abertura e 28 capítulos, cerca de 6 horas e 19 minutos.</p>
+
+  <div class="tl">
+    <audio id="tlAudio" preload="none"></audio>
+        <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Abertura">▶</button><span class="tl-tit">Abertura</span><span class="tl-num"></span><span class="tl-dur">0:11</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O Gun-Club">▶</button><span class="tl-tit">O Gun-Club</span><span class="tl-num">01</span><span class="tl-dur">16:37</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: A comunicação do presidente Barbicane">▶</button><span class="tl-tit">A comunicação do presidente Barbicane</span><span class="tl-num">02</span><span class="tl-dur">16:24</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O efeito da comunicação de Barbicane">▶</button><span class="tl-tit">O efeito da comunicação de Barbicane</span><span class="tl-num">03</span><span class="tl-dur">8:56</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: A resposta do Observatório de Cambridge">▶</button><span class="tl-tit">A resposta do Observatório de Cambridge</span><span class="tl-num">04</span><span class="tl-dur">10:41</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O romance da Lua">▶</button><span class="tl-tit">O romance da Lua</span><span class="tl-num">05</span><span class="tl-dur">14:00</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O que não se pode ignorar e o que já não se pode crer nos Estados Unidos">▶</button><span class="tl-tit">O que não se pode ignorar e o que já não se pode crer nos Estados Unidos</span><span class="tl-num">06</span><span class="tl-dur">11:34</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O hino da bala">▶</button><span class="tl-tit">O hino da bala</span><span class="tl-num">07</span><span class="tl-dur">19:10</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: História do canhão">▶</button><span class="tl-tit">História do canhão</span><span class="tl-num">08</span><span class="tl-dur">11:59</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: A questão das pólvoras">▶</button><span class="tl-tit">A questão das pólvoras</span><span class="tl-num">09</span><span class="tl-dur">14:26</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Um inimigo entre vinte e cinco milhões de amigos">▶</button><span class="tl-tit">Um inimigo entre vinte e cinco milhões de amigos</span><span class="tl-num">10</span><span class="tl-dur">12:49</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Flórida e Texas">▶</button><span class="tl-tit">Flórida e Texas</span><span class="tl-num">11</span><span class="tl-dur">13:20</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Urbi et Orbi">▶</button><span class="tl-tit">Urbi et Orbi</span><span class="tl-num">12</span><span class="tl-dur">12:58</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Stone's-Hill">▶</button><span class="tl-tit">Stone's-Hill</span><span class="tl-num">13</span><span class="tl-dur">14:05</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Picareta e colher de pedreiro">▶</button><span class="tl-tit">Picareta e colher de pedreiro</span><span class="tl-num">14</span><span class="tl-dur">15:05</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: A festa da fundição">▶</button><span class="tl-tit">A festa da fundição</span><span class="tl-num">15</span><span class="tl-dur">10:38</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: A Columbiad">▶</button><span class="tl-tit">A Columbiad</span><span class="tl-num">16</span><span class="tl-dur">14:54</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Um despacho telegráfico">▶</button><span class="tl-tit">Um despacho telegráfico</span><span class="tl-num">17</span><span class="tl-dur">1:59</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O passageiro do Atlanta">▶</button><span class="tl-tit">O passageiro do Atlanta</span><span class="tl-num">18</span><span class="tl-dur">20:28</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Um meeting">▶</button><span class="tl-tit">Um meeting</span><span class="tl-num">19</span><span class="tl-dur">19:57</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Ataque e resposta">▶</button><span class="tl-tit">Ataque e resposta</span><span class="tl-num">20</span><span class="tl-dur">18:30</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Como um francês resolve um caso">▶</button><span class="tl-tit">Como um francês resolve um caso</span><span class="tl-num">21</span><span class="tl-dur">17:24</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O novo cidadão dos Estados Unidos">▶</button><span class="tl-tit">O novo cidadão dos Estados Unidos</span><span class="tl-num">22</span><span class="tl-dur">13:10</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O wagon-projectile">▶</button><span class="tl-tit">O wagon-projectile</span><span class="tl-num">23</span><span class="tl-dur">16:02</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: O telescópio das Montanhas Rochosas">▶</button><span class="tl-tit">O telescópio das Montanhas Rochosas</span><span class="tl-num">24</span><span class="tl-dur">12:37</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Últimos detalhes">▶</button><span class="tl-tit">Últimos detalhes</span><span class="tl-num">25</span><span class="tl-dur">14:01</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Fogo!">▶</button><span class="tl-tit">Fogo!</span><span class="tl-num">26</span><span class="tl-dur">12:23</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Tempo encoberto">▶</button><span class="tl-tit">Tempo encoberto</span><span class="tl-num">27</span><span class="tl-dur">10:10</span></div>
+    <div class="tl-faixa"><button class="tl-play" aria-label="Tocar: Um novo astro">▶</button><span class="tl-tit">Um novo astro</span><span class="tl-num">28</span><span class="tl-dur">5:07</span></div>
   </div>
+
+  <div class="acoes tl-dl">
+    <a class="btn" href="https://github.com/Mjrovai/Da-Terra-a-Lua/releases/download/v1.0/Da-Terra-a-Lua-audiolivro.m4b" download>⬇ Audiolivro .m4b · com capítulos</a>
+    <a class="btn" href="https://github.com/Mjrovai/Da-Terra-a-Lua/releases/download/v1.0/Da-Terra-a-Lua-audiolivro-mp3.zip" download>⬇ Todos os MP3 (.zip)</a>
+  </div>
+
+  <p class="tl-nota">Narração na voz de Marcelo Rovai, clonada e gerada localmente com o OmniVoice num Mac;
+  produção com o agente Hermes, sob a direção de Marcelo Rovai. No livro on-line, cada capítulo também tem
+  o seu próprio player, que lembra onde você parou e avança sozinho.</p>
+
+  <style>
+    .tl{border:1px solid var(--borda);border-radius:10px;background:var(--card);overflow:hidden;margin:0 0 1.3em}
+    .tl-faixa{display:flex;align-items:center;gap:13px;padding:.5em 1.05em;border-bottom:1px solid var(--borda)}
+    .tl-faixa:last-child{border-bottom:none}
+    .tl-faixa.on{background:rgba(217,197,138,.10)}
+    .tl-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--dourado);
+      background:none;color:var(--dourado);font-size:14px;line-height:1;cursor:pointer;display:flex;
+      align-items:center;justify-content:center;transition:background .15s,color .15s}
+    .tl-play:hover{background:var(--dourado);color:var(--noite)}
+    .tl-faixa.on .tl-play{background:var(--dourado);color:var(--noite)}
+    .tl-tit{flex:1;min-width:0;color:var(--prata);font-family:'EB Garamond',Georgia,serif;font-size:1.02em;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tl-faixa.on .tl-tit{color:var(--titular)}
+    .tl-num{flex:0 0 auto;color:var(--suave);font-family:'Cinzel',Georgia,serif;font-size:.8em;
+      letter-spacing:.04em;min-width:2.2em;text-align:right}
+    .tl-dur{flex:0 0 auto;color:var(--suave);font-variant-numeric:tabular-nums;font-size:.88em;min-width:3.2em;text-align:right}
+    .tl-dl{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 1.1em}
+    .tl-nota{color:var(--suave);font-size:.92em;font-style:italic;max-width:46em;margin:0}
+    @media (max-width:520px){ .tl-num{display:none} .tl-faixa{gap:10px;padding:.5em .8em} }
+  </style>
+
+  <script>
+    (() => {
+      const FAIXAS = [{"arq": "audio/00-abertura.mp3", "tit": "Abertura", "dur": 11}, {"arq": "audio/01-o-gun-club.mp3", "tit": "O Gun-Club", "dur": 997}, {"arq": "audio/02-a-comunicacao-do-presidente-barbicane.mp3", "tit": "A comunicação do presidente Barbicane", "dur": 984}, {"arq": "audio/03-o-efeito-da-comunicacao-de-barbicane.mp3", "tit": "O efeito da comunicação de Barbicane", "dur": 536}, {"arq": "audio/04-a-resposta-do-observatorio-de-cambridge.mp3", "tit": "A resposta do Observatório de Cambridge", "dur": 641}, {"arq": "audio/05-o-romance-da-lua.mp3", "tit": "O romance da Lua", "dur": 840}, {"arq": "audio/06-o-que-nao-se-pode-ignorar-e-o-que-ja-nao-se-pode-crer-nos-estados-unidos.mp3", "tit": "O que não se pode ignorar e o que já não se pode crer nos Estados Unidos", "dur": 694}, {"arq": "audio/07-o-hino-da-bala.mp3", "tit": "O hino da bala", "dur": 1150}, {"arq": "audio/08-historia-do-canhao.mp3", "tit": "História do canhão", "dur": 719}, {"arq": "audio/09-a-questao-das-polvoras.mp3", "tit": "A questão das pólvoras", "dur": 866}, {"arq": "audio/10-um-inimigo-entre-vinte-e-cinco-milhoes-de-amigos.mp3", "tit": "Um inimigo entre vinte e cinco milhões de amigos", "dur": 769}, {"arq": "audio/11-florida-e-texas.mp3", "tit": "Flórida e Texas", "dur": 800}, {"arq": "audio/12-urbi-et-orbi.mp3", "tit": "Urbi et Orbi", "dur": 778}, {"arq": "audio/13-stones-hill.mp3", "tit": "Stone's-Hill", "dur": 845}, {"arq": "audio/14-picareta-e-colher-de-pedreiro.mp3", "tit": "Picareta e colher de pedreiro", "dur": 905}, {"arq": "audio/15-a-festa-da-fundicao.mp3", "tit": "A festa da fundição", "dur": 638}, {"arq": "audio/16-a-columbiad.mp3", "tit": "A Columbiad", "dur": 894}, {"arq": "audio/17-um-despacho-telegrafico.mp3", "tit": "Um despacho telegráfico", "dur": 119}, {"arq": "audio/18-o-passageiro-do-atlanta.mp3", "tit": "O passageiro do Atlanta", "dur": 1228}, {"arq": "audio/19-um-meeting.mp3", "tit": "Um meeting", "dur": 1197}, {"arq": "audio/20-ataque-e-resposta.mp3", "tit": "Ataque e resposta", "dur": 1110}, {"arq": "audio/21-como-um-frances-resolve-um-caso.mp3", "tit": "Como um francês resolve um caso", "dur": 1044}, {"arq": "audio/22-o-novo-cidadao-dos-estados-unidos.mp3", "tit": "O novo cidadão dos Estados Unidos", "dur": 790}, {"arq": "audio/23-o-wagon-projectile.mp3", "tit": "O wagon-projectile", "dur": 962}, {"arq": "audio/24-o-telescopio-das-montanhas-rochosas.mp3", "tit": "O telescópio das Montanhas Rochosas", "dur": 757}, {"arq": "audio/25-ultimos-detalhes.mp3", "tit": "Últimos detalhes", "dur": 841}, {"arq": "audio/26-fogo.mp3", "tit": "Fogo!", "dur": 743}, {"arq": "audio/27-tempo-encoberto.mp3", "tit": "Tempo encoberto", "dur": 610}, {"arq": "audio/28-um-novo-astro.mp3", "tit": "Um novo astro", "dur": 307}];            // [{arq, tit, dur}, …] na ordem (abertura + 28 caps)
+      const A = document.getElementById('tlAudio');
+      const rows = [...document.querySelectorAll('.tl-faixa')];
+      const mmss = s => { s = Math.max(0, Math.floor(s || 0));
+        const m = Math.floor(s / 60), x = String(s % 60).padStart(2, '0'); return m + ':' + x; };
+      let atual = -1;
+      function pintar() {
+        rows.forEach((r, i) => {
+          const on = i === atual && !A.paused;
+          r.classList.toggle('on', on);
+          r.querySelector('.tl-play').textContent = on ? '❚❚' : '▶';
+        });
+      }
+      function tocar(i) {
+        if (i === atual) { A.paused ? A.play().catch(() => {}) : A.pause(); return; }
+        atual = i; A.src = FAIXAS[i].arq; A.play().catch(() => {}); pintar();
+      }
+      rows.forEach((r, i) => r.querySelector('.tl-play').addEventListener('click', () => tocar(i)));
+      A.addEventListener('play', pintar); A.addEventListener('pause', pintar);
+      A.addEventListener('ended', () => { if (atual < FAIXAS.length - 1) tocar(atual + 1); else { atual = -1; pintar(); } });
+      A.addEventListener('loadedmetadata', () => { /* a duração real vem da tag; o mmss da linha é estimado */ });
+    })();
+  </script>
 </section>
 
 <section id="video">

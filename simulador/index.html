@@ -54,7 +54,7 @@ button.fire{background:var(--accent);color:#fff;border-color:var(--accent);font-
 .pclose{position:absolute;top:8px;right:12px;cursor:pointer;color:var(--muted);font-size:16px;line-height:1;padding:2px 4px;z-index:1}
 .pclose:hover{color:var(--accent)}
 #info{top:16px;left:16px;width:370px;max-height:calc(100% - 110px);overflow:auto;padding:16px 18px 14px}
-#detail{top:92px;right:16px;width:340px;max-height:calc(100% - 180px);overflow:auto;padding:14px 16px;display:none}
+#detail{top:132px;right:16px;width:340px;max-height:calc(100% - 262px);overflow:auto;padding:14px 16px;display:none}
 #detail h2{font-size:21px;margin:0 22px 6px 0}
 #detail p{margin:0 0 6px;font-size:16px;line-height:1.45}
 #grav{margin:10px 0 0;display:none}
@@ -174,10 +174,10 @@ details.ask .ans{font-size:15px;line-height:1.45;margin-top:6px;color:var(--ink)
 body.panels-left-hidden #info{display:none}
 @media (max-width:760px){
   #info,#fisPanel,#xrList{width:auto;right:16px;top:96px;max-height:38%}
-  #detail{left:10px;right:10px;width:auto;top:auto;bottom:205px;max-height:50%;z-index:5}
-  #stage{left:10px;right:10px;width:auto;bottom:205px;max-height:38%;overflow:auto;padding:10px 12px}
+  #detail{left:10px;right:10px;width:auto;top:auto;bottom:220px;max-height:50%;z-index:5}
+  #stage{left:10px;right:10px;width:auto;bottom:220px;max-height:38%;overflow:auto;padding:10px 12px}
   #stage .hud b{font-size:16px} #stage .note{font-size:14px;min-height:0}
-  #stageToggle{bottom:205px}
+  #stageToggle{bottom:174px;right:10px;z-index:6}
   #ctrl{left:10px;right:10px;transform:none;max-width:none;bottom:10px}
   .grp{flex-wrap:wrap;justify-content:center;border-right:0;padding-right:0;margin-right:0}
   #ctrl button{font-size:13px;padding:5px 8px}
@@ -684,7 +684,7 @@ $('themeBtn').title = s('theme'); $('themeBtn').setAttribute('aria-label', s('th
 $('hint').textContent = s('hint');
 $('bLang').textContent = L('English','Português'); $('bLang').title = L('Ver em inglês','Ver em português');
 $('bLang').onclick = ()=>{ try{ const u=new URL(location.href); u.searchParams.set('lang', L('en','pt')); location.href=u.toString(); }catch(e){} };
-if(EN){ const vs=$('voltar-site'); vs.textContent='← Home'; const vg=$('voltar-galeria'); vg.href=vg.href.replace('lang=pt','lang=en'); vg.textContent='Simulators ↗'; const vv=$('voltar-video'); vv.href='https://youtu.be/IIYcshPC8U4'; vv.textContent='▶ Video'; vv.title='Narrated video of the simulator'; }
+if(EN){ const vs=$('voltar-site'); vs.href='../en/'; vs.textContent='← Home'; const vg=$('voltar-galeria'); vg.href=vg.href.replace('lang=pt','lang=en'); vg.textContent='Simulators ↗'; const vv=$('voltar-video'); vv.href='https://youtu.be/IIYcshPC8U4'; vv.textContent='▶ Video'; vv.title='Narrated video of the simulator'; }
 
 /* ======================================================================================
    Tema
@@ -1097,18 +1097,19 @@ gEl.img.onclick=()=>openGrav(gList[gIdx]);
 $('gbX').onclick=closeGrav; $('gbZoom').onclick=()=>gZoom(!gEl.box.classList.contains('big')); gEl.bImg.onclick=()=>gZoom(!gEl.box.classList.contains('big'));
 addEventListener('keydown',e=>{ if(e.key==='Escape') closeGrav(); });
 function showDetail(title, html, gl){ $('dt').textContent=title; $('dp').innerHTML=html; det.style.display='block';
-  gList=gl||[]; gEl.fig.style.display=gList.length?'block':'none'; if(gList.length) gShow(0); det.scrollTop=0; stageAside(true); }
-$('dx').onclick=()=>{ det.style.display='none'; stageAside(false); };
+  gList=gl||[]; gEl.fig.style.display=gList.length?'block':'none'; if(gList.length) gShow(0); det.scrollTop=0; stageAside(true,'det'); }
+$('dx').onclick=()=>{ det.style.display='none'; stageAside(false,'det'); };
 function showPart(k, zoom){
   const P=PARTS[k]; showDetail(P.t[EN?1:0], P.p[EN?1:0], P.g);
   if(XR_PROJ.includes(k)){ if(!xray && zoom) setXray(true); if(zoom||xray) focusProjectile(k); }
   else if(zoom){ focusGunPart(k); }
 }
-// enquanto o painel de detalhes está aberto, o painel Etapas sai da frente
-let stageStep=false;
-function stageAside(on){ const st=$('stage');
-  if(on && st.style.display!=='none'){ st.style.display='none'; stageStep=true; }
-  if(!on && stageStep){ st.style.display=''; stageStep=false; } }
+// o painel Etapas sai da frente enquanto o detalhe ('det') ou o laboratório ('lab') estão abertos,
+// ou quando a pessoa o fecha; nesses casos aparece o botão Etapas, que o traz de volta
+const asideWhy=new Set(); let stageUserOff=false;
+function syncStage(){ const off = stageUserOff || asideWhy.size>0;
+  $('stage').style.display = off ? 'none' : ''; document.body.classList.toggle('stage-off', off); }
+function stageAside(on, why='det'){ if(on) asideWhy.add(why); else asideWhy.delete(why); syncStage(); }
 
 /* ======================================================================================
    Painéis da esquerda: Ficha técnica, Física ou Raio-X (um de cada vez)
@@ -1159,6 +1160,17 @@ function focusGunPart(k){
   if(k==='fornos'||k==='calhas'){ flyTo(new THREE.Vector3(0,-20,-FURN_R*0.6), new THREE.Vector3(0,260,420)); return; }
   if(k==='guindaste'){ flyTo(new THREE.Vector3(0,12,0), new THREE.Vector3(30,22,46)); return; }
   const p=o.position.clone(); flyTo(p, p.clone().add(new THREE.Vector3(0, 10, 70)));
+}
+// A câmera não entra na terra: abaixo do chão, só do lado aberto pelo corte (z > 0).
+// No Auto-girar ela volta ao bater no limite; arrastando, para nele. Se já estiver num lugar ruim, volta à vista geral.
+const camSafe=new THREE.Vector3(170,70,330);
+function inSoil(p){ const r=Math.hypot(p.x,p.z); return p.y < hTerr(r, Math.atan2(p.z,p.x)) - 0.3 && !(cutOn && p.z > 0.5); }
+function soilGuard(){
+  if(view!=='ground' || fly || boreExp || (stage && stage.def.cam && !camFree)){ if(!inSoil(camera.position)) camSafe.copy(camera.position); return; }
+  if(!inSoil(camera.position)){ camSafe.copy(camera.position); return; }
+  if(inSoil(camSafe)){ overviewGround(); return; }
+  if(controls.autoRotate) controls.autoRotateSpeed = -controls.autoRotateSpeed;
+  camera.position.copy(camSafe); camera.lookAt(controls.target);
 }
 function overviewGround(){ flyTo(new THREE.Vector3(0,-110,0), new THREE.Vector3(170,70,330)); }
 
@@ -1416,9 +1428,9 @@ function labActivate(frame){
   if(stage) stopStage(); resetIdleFor('lab');
   if(view!=='space'){ setView('space'); frame=true; }
   pathCount=0; pathGeo.setDrawRange(0,0); marker.visible=false;
-  if(!LABS.on){ LABS.on=true; labIsOn=true; labGroup.visible=true; labColors(); frame=true; updateLabelVis(); stageAside(true); }
+  if(!LABS.on){ LABS.on=true; labIsOn=true; labGroup.visible=true; labColors(); frame=true; updateLabelVis(); stageAside(true,'lab'); }
   labUpdate(); if(frame) labFrame(); }
-function labHide(){ if(!LABS.on) return; LABS.on=false; labIsOn=false; labGroup.visible=false; updateLabelVis(); stageAside(false); }
+function labHide(){ if(!LABS.on) return; LABS.on=false; labIsOn=false; labGroup.visible=false; updateLabelVis(); stageAside(false,'lab'); }
 // controles
 (()=>{ const vs=$('labV'), ps=$('labP');
   vs.value=LABS.v; ps.value=LABS.u;
@@ -1481,8 +1493,8 @@ $('stage').innerHTML = `<span class="pclose" id="stX" title="${L('Fechar o paine
   <div class="hud"><div><small id="h1l"></small><b id="h1"></b></div><div><small id="h2l"></small><b id="h2"></b></div><div><small id="h3l"></small><b id="h3"></b></div><div><small id="h4l"></small><b id="h4"></b></div></div>
   <div class="note" id="stNote"></div>
   <div class="prow"><button id="stPause">${L('Pausar','Pause')}</button><button id="stGrav">${L('Gravura','Engraving')}</button><button id="stHome">${L('Voltar a Stone’s Hill','Back to Stone’s Hill')}</button></div>`;
-$('stX').onclick=()=>{ $('stage').style.display='none'; document.body.classList.add('stage-off'); };
-$('stageToggle').onclick=()=>{ $('stage').style.display=''; document.body.classList.remove('stage-off'); };
+$('stX').onclick=()=>{ stageUserOff=true; syncStage(); };
+$('stageToggle').onclick=()=>{ stageUserOff=false; if(asideWhy.has('det')) det.style.display='none'; asideWhy.clear(); syncStage(); };
 function hud(a){ for(let i=1;i<=4;i++){ const x=a[i-1]||['','']; $('h'+i+'l').textContent=x[0]; $('h'+i).textContent=x[1]; } }
 function note(html){ $('stNote').innerHTML=html; }
 let stage=null, paused=false, stGrav=null;
@@ -1753,6 +1765,7 @@ function loop(now){
   if(steam.visible) stepPuffs(steam, dt, spawnMouth, 14);
   earth.rotation.y += dt*0.05;
   if(controls.enabled) controls.update();
+  soilGuard();
   shiftView(dt);
   markerLbl.visible = labelsOn && view!=='ground' && marker.visible;   // o CSS2D não herda a visibilidade do pai
   if(view==='ground'){ renderer.render(scene,camera); lrG.render(scene,camera); }

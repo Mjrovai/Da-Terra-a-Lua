@@ -8,6 +8,7 @@
 <meta property="og:title" content="Da Terra à Lua — Júlio Verne">
 <meta property="og:description" content="Júlio Verne em português, com as gravuras de Montaut da edição Hetzel ilustrada (1868). Leia on-line e baixe em PDF ou EPUB.">
 <meta property="og:image" content="https://mjrovai.github.io/Da-Terra-a-Lua/img/capa.jpg">
+<link rel="alternate" hreflang="en" href="https://mjrovai.github.io/Da-Terra-a-Lua/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -84,6 +85,9 @@ footer{padding:34px 0 54px;color:var(--suave);font-size:.85em;text-align:center;
 footer .teaser{max-width:46em;margin:0 auto 1.3em;color:var(--texto);font-style:italic;font-size:1.05em;line-height:1.5}
 footer .teaser b{font-family:'Cinzel',serif;font-style:normal;font-weight:500;letter-spacing:.06em;color:var(--titular)}
 
+.lang{position:absolute;top:16px;right:20px;font-family:'Cinzel',serif;font-size:.75em;letter-spacing:.14em;text-decoration:none;color:var(--dourado);border:1px solid rgba(217,197,138,.4);padding:.35em .7em;border-radius:3px}
+.lang:hover{color:#e7d7a4;border-color:var(--dourado)}
+
 @media (max-width:760px){
   body{font-size:17px}
   .hero{grid-template-columns:1fr;gap:28px;padding:40px 0 24px;text-align:center}
@@ -93,9 +97,11 @@ footer .teaser b{font-family:'Cinzel',serif;font-style:normal;font-weight:500;le
   .creditos dl{grid-template-columns:1fr}
   .creditos dt{padding-top:.6em}
 }
+@media (max-width:760px){.hero{padding-top:64px}}
 </style>
 </head>
 <body>
+<a class="lang" href="en/" hreflang="en" lang="en">English</a>
 <div class="wrap">
 
 <header class="hero">

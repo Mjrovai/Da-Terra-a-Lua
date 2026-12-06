@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the Earth to the Moon — Jules Verne, in English</title>
+<meta name="description" content="Jules Verne's From the Earth to the Moon in English: read the complete novel online in the Louis Mercier translation, fire the 3D Columbiad with a physics lab for the classroom, and watch the narrated summary.">
+<meta property="og:title" content="From the Earth to the Moon — Jules Verne">
+<meta property="og:description" content="Jules Verne in English: read the complete novel online, explore the 3D Columbiad with a physics panel for the classroom, and watch the narrated summary.">
+<meta property="og:image" content="https://mjrovai.github.io/Da-Terra-a-Lua/img/capa.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://mjrovai.github.io/Da-Terra-a-Lua/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#070b14; --ceu:#1c2b4d; --ceu2:#101b33;
+  --prata:#ccd6e2; --titular:#eef2f7; --dourado:#d9c58a;
+  --texto:#d6dae2; --suave:#8e99ab;
+  --borda:rgba(204,214,226,.22); --card:rgba(28,43,77,.5);
+}
+*{box-sizing:border-box}
+html{background:var(--noite)}
+body{margin:0;font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.55;color:var(--texto);
+  background:radial-gradient(ellipse at 50% -20%, #263a63 0%, #131f3a 42%, var(--noite) 100%) fixed}
+a{color:var(--dourado)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Cinzel',Georgia,serif;font-weight:500;letter-spacing:.06em;color:var(--titular);margin:0}
+
+/* topo */
+.hero{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:48px;align-items:center;padding:64px 0 40px}
+.hero img{width:100%;height:auto;border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px var(--borda)}
+.autor{font-family:'Cinzel',serif;letter-spacing:.3em;font-size:.85em;color:var(--prata)}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:.25em 0 .4em}
+.hero p.lead{font-size:1.12em;margin:0 0 1.4em;max-width:36em}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.6em 1.15em;border-radius:3px;text-decoration:none;
+  font-family:'Cinzel',serif;font-size:.78em;letter-spacing:.12em;border:1px solid var(--prata);color:var(--titular);
+  transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--dourado);color:var(--noite);border-color:var(--dourado)}
+.btn.cheio{background:var(--dourado);color:var(--noite);border-color:var(--dourado)}
+.btn.cheio:hover{background:#e7d7a4}
+.btn.breve{border-style:dashed;border-color:rgba(204,214,226,.32);color:var(--suave);cursor:default}
+.btn.breve:hover{background:rgba(204,214,226,.07);color:var(--titular)}
+.btn .eb{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:.92em;letter-spacing:.01em;color:var(--dourado);opacity:.85}
+
+/* seções */
+section{padding:44px 0;border-top:1px solid var(--borda)}
+section > h2{font-size:1.5rem;margin-bottom:.3em}
+section > p.sub{color:var(--suave);margin:0 0 1.4em;font-style:italic}
+.eb-badge{display:inline-block;vertical-align:middle;margin-left:.7em;font-family:'Cinzel',serif;font-weight:500;
+  font-size:.44em;letter-spacing:.2em;color:var(--dourado);border:1px solid rgba(217,197,138,.5);
+  border-radius:999px;padding:.4em .9em;text-transform:uppercase;white-space:nowrap}
+
+/* cartões */
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.cartao{background:linear-gradient(180deg,var(--card),rgba(10,17,32,.72));border:1px solid var(--borda);
+  border-radius:4px;padding:24px;display:flex;flex-direction:column}
+.cartao h3{font-size:1.1rem;margin-bottom:.5em}
+.cartao p{margin:0 0 1.2em;flex:1}
+.cartao .acoes{margin-top:auto}
+
+/* vídeo */
+.video{position:relative;border-radius:4px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55);background:#000}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.nota-video{font-size:.9em;color:var(--suave);margin-top:.8em}
+
+/* downloads */
+.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.dl{display:flex;flex-direction:column;gap:.2em;padding:18px 20px;border:1px solid var(--borda);border-radius:4px;
+  text-decoration:none;color:var(--texto);background:rgba(7,11,20,.35);transition:border-color .2s,background .2s}
+.dl:hover{border-color:var(--prata);background:rgba(204,214,226,.06)}
+.dl.breve{border-style:dashed;color:var(--suave);cursor:default}
+.dl.breve b{color:var(--suave)}
+.dl.breve:hover{border-color:rgba(204,214,226,.4);background:rgba(204,214,226,.04)}
+.dl b{font-family:'Cinzel',serif;font-weight:500;letter-spacing:.1em;color:var(--titular)}
+.dl span{font-size:.9em;color:var(--suave)}
+
+/* créditos */
+.creditos{font-size:.95em}
+.creditos dl{display:grid;grid-template-columns:max-content 1fr;gap:.45em 1.4em;margin:0}
+.creditos dt{font-family:'Cinzel',serif;font-size:.8em;letter-spacing:.12em;color:var(--prata);padding-top:.2em}
+.creditos dd{margin:0}
+footer{padding:34px 0 54px;color:var(--suave);font-size:.85em;text-align:center;border-top:1px solid var(--borda)}
+footer .teaser{max-width:46em;margin:0 auto 1.3em;color:var(--texto);font-style:italic;font-size:1.05em;line-height:1.5}
+footer .teaser b{font-family:'Cinzel',serif;font-style:normal;font-weight:500;letter-spacing:.06em;color:var(--titular)}
+
+.lang{position:absolute;top:16px;right:20px;font-family:'Cinzel',serif;font-size:.75em;letter-spacing:.14em;text-decoration:none;color:var(--dourado);border:1px solid rgba(217,197,138,.4);padding:.35em .7em;border-radius:3px}
+.lang:hover{color:#e7d7a4;border-color:var(--dourado)}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .hero{grid-template-columns:1fr;gap:28px;padding:40px 0 24px;text-align:center}
+  .hero img{max-width:230px;margin:0 auto;display:block}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .acoes{justify-content:center}
+  .creditos dl{grid-template-columns:1fr}
+  .creditos dt{padding-top:.6em}
+}
+@media (max-width:760px){.hero{padding-top:64px}}
+</style>
+</head>
+<body>
+<a class="lang" href="../" hreflang="pt-BR" lang="pt-BR">Português</a>
+<div class="wrap">
+
+<header class="hero">
+  <img src="../img/capa.jpg" alt="Cover of From the Earth to the Moon, by Jules Verne, with the Montaut engraving of the projectile in flight toward the Moon" width="1600" height="2400">
+  <div>
+    <div class="autor">JULES VERNE</div>
+    <h1>From the Earth to the Moon</h1>
+    <p class="lead">Jules Verne's 1865 classic, in the complete English translation by Louis Mercier (1873). Read the novel online, fire the 900-foot <em>Columbiad</em> in 3D with a physics lab for the classroom, and watch the narrated summary. The Portuguese edition collects the 41 Montaut engravings, the audiobook, and the PDF and EPUB.</p>
+    <div class="acoes">
+      <a class="btn cheio" href="../simulador/?lang=en">Columbiad 3D</a>
+      <a class="btn" href="https://standardebooks.org/ebooks/jules-verne/from-the-earth-to-the-moon/louis-mercier" target="_blank" rel="noopener">Read online ↗</a>
+      <a class="btn" href="#video">Narrated summary</a>
+      <a class="btn" href="#book">The book</a>
+    </div>
+  </div>
+</header>
+
+<section id="video">
+  <h2>Narrated summary <span class="eb-badge">Coming soon</span></h2>
+  <p class="sub">A nine-minute journey through the book, narrated in English in Marcelo Rovai's voice (OmniVoice), over the Montaut engravings, some of them animated.</p>
+  <p class="nota-video">The English narrated summary is coming soon, in 720p, like the Portuguese version. Meanwhile, you can watch the <a href="../#video">narrated summary in Portuguese</a>.</p>
+</section>
+
+<section id="explore">
+  <h2>Explore</h2>
+  <p class="sub">Ways into the story.</p>
+  <div class="cartoes">
+    <div class="cartao">
+      <h3>Read online</h3>
+      <p>The complete novel in English — all 28 chapters — in the Louis Mercier translation, at Standard Ebooks. Free, unabridged, and ready for your browser or your reader.</p>
+      <div class="acoes"><a class="btn cheio" href="https://standardebooks.org/ebooks/jules-verne/from-the-earth-to-the-moon/louis-mercier" target="_blank" rel="noopener">Read at Standard Ebooks ↗</a></div>
+    </div>
+    <div class="cartao" id="simulador">
+      <h3>The <em>Columbiad</em> in 3D</h3>
+      <p>The 900-foot gun buried at Stone's-Hill and Barbicane's projectile, with Nicholl and Michel Ardan, built to the measurements Verne gives in the text. Follow the casting, the loading, and the inside of the projectile, with the Montaut engravings, then press <b>Fire!</b> to follow the trip to lunar orbit. In the <b>Physics</b> panel, a shot lab lets you change the speed and see instantly whether the projectile reaches the Moon, and seven cards check Verne's calculations, with questions for the classroom.</p>
+      <div class="acoes"><a class="btn cheio" href="../simulador/?lang=en">Open the simulator</a> <a class="btn" href="https://youtu.be/IIYcshPC8U4" target="_blank" rel="noopener">Simulator video ↗</a> <a class="btn" href="https://mjrovai.github.io/simuladores-interativos/?lang=en">More simulators ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <h2>The book</h2>
+  <p class="sub">In English, and in Portuguese.</p>
+  <p>The complete novel in English, unabridged — all 28 chapters — from the classic translation by Louis Mercier (1873), as published by <a href="https://standardebooks.org/ebooks/jules-verne/from-the-earth-to-the-moon/louis-mercier">Standard Ebooks</a>. Free to read and share. An illustrated PDF and EPUB, with the Montaut engravings and English captions, is in preparation.</p>
+  <div class="downloads">
+    <a class="dl" href="https://standardebooks.org/ebooks/jules-verne/from-the-earth-to-the-moon/louis-mercier" target="_blank" rel="noopener"><b>Read online ↗</b><span>The complete novel in the Louis Mercier translation · free, at Standard Ebooks</span></a>
+    <div class="dl breve"><b>EPUB</b><span>For Kindle, Kobo, Apple Books and other readers · with the Montaut engravings · Coming soon</span></div>
+    <div class="dl breve"><b>PDF</b><span>A5, ready to read or print · with the Montaut engravings · Coming soon</span></div>
+    <div class="dl breve"><b>Physics of the projectile</b><span>Printable handout for teachers: the Physics panel cards, with questions and answers · Coming soon</span></div>
+  </div>
+  <p class="sub" style="margin-top:1.6em">In Portuguese: <a href="../ler/" lang="pt-BR">read online</a>, <a href="../downloads/Da-Terra-a-Lua.epub" download>EPUB</a>, <a href="../downloads/Da-Terra-a-Lua.pdf" download>PDF</a>, <a href="../downloads/Da-Terra-a-Lua.md" download>Markdown</a>, the <a href="../#audiolivro" lang="pt-BR">audiobook</a>, and the <a href="../#video" lang="pt-BR">narrated summary</a>.</p>
+</section>
+
+<section class="creditos" id="credits">
+  <h2>Credits</h2>
+  <p class="sub">How this work was made.</p>
+  <dl>
+    <dt>Original text</dt><dd>Jules Verne, <em>De la Terre à la Lune, trajet direct en 97 heures 20 minutes</em>, illustrated Hetzel edition, as published by <a href="https://www.gutenberg.org/ebooks/38674">Project Gutenberg (no. 38674)</a>.</dd>
+    <dt>English translation</dt><dd>The complete English text is the translation by <strong>Louis Mercier</strong> (1873), as published by <a href="https://standardebooks.org/ebooks/jules-verne/from-the-earth-to-the-moon/louis-mercier">Standard Ebooks</a>, based on a transcription from Project Gutenberg's <em>The Moon-Voyage</em> and on digital scans from the Internet Archive (public domain).</dd>
+    <dt>Engravings</dt><dd>The 41 drawings and the map by Henri de Montaut, engraved by François Pannemaker, from the illustrated Hetzel in-8 edition (1868), reproduced from the University of Toronto copy digitized by the Internet Archive (public domain).</dd>
+    <dt>Portuguese translation</dt><dd>Made from the French by the Hermes agent (Nous Research), running Alibaba's Qwen4-35B-A3B model, and reviewed with Anthropic's Claude Opus 5.5, under the direction of Marcelo Rovai.</dd>
+    <dt>Cover</dt><dd>The Montaut engraving of the projectile in flight toward the Moon (mt29).</dd>
+    <dt>Narrated summary</dt><dd>Narration in Marcelo Rovai's voice (OmniVoice), under his direction. The Portuguese video is live in 720p (site) and 1080p (releases); the English version is in preparation. The animation of the engravings was generated locally with LTX-2.5, under his direction.</dd>
+    <dt>Simulator</dt><dd>The 3D model of the <em>Columbiad</em> and the physics panel were generated by Anthropic's Claude Opus 5.5 under the direction of Marcelo Rovai, from the measurements in the text and the Montaut engravings. The simulator videos, in Marcelo Rovai's voice, were also generated by Claude, with NASA Apollo 11 photos (public domain).</dd>
+    <dt>Project</dt><dd>Marcelo Rovai · <a href="https://mjrovai.com">mjrovai.com</a> · <a href="https://github.com/Mjrovai/Da-Terra-a-Lua">code on GitHub</a></dd>
+  </dl>
+</section>
+
+</div>
+<footer>
+  <p class="teaser">The story does not end on the Moon: the projectile passes close by it and, captured by lunar gravity, keeps circling it — the 'new star' of the last chapter. What happens to Barbicane, Nicholl and Michel Ardan is in <b>Around the Moon</b> (1870), the sequel.</p>
+  <p>From the Earth to the Moon · Jules Verne (1865) · English edition, 2026 · <a href="https://mjrovai.github.io/simuladores-interativos/?lang=en">Interactive simulators</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 license</a></p>
+</footer>
+</body>
+</html>

@@ -11,11 +11,10 @@
 | [Ler on-line](https://mjrovai.github.io/Da-Terra-a-Lua/ler/) | Os 28 capítulos, com as gravuras no lugar da edição original e sumário clicável |
 | [EPUB](downloads/Da-Terra-a-Lua.epub) · [PDF](downloads/Da-Terra-a-Lua.pdf) · [Markdown](downloads/Da-Terra-a-Lua.md) | O livro para baixar |
 | [Resumo narrado](https://mjrovai.github.io/Da-Terra-a-Lua/#video) | Vídeo de nove minutos sobre as gravuras de Montaut, algumas animadas, na voz de Marcelo Rovai — 720p no site e 1080p nas releases |
+| [A Columbiad em 3D](https://mjrovai.github.io/Da-Terra-a-Lua/simulador/?lang=pt) ([English](https://mjrovai.github.io/Da-Terra-a-Lua/simulador/?lang=en)) | O canhão e o projétil com as medidas do texto: fundição, carregamento, raio-X do projétil e o disparo até a órbita lunar, com um painel de física que confere as contas de Verne · [vídeo](https://youtu.be/XhAmltxb1NA) ([English](https://youtu.be/IIYcshPC8U4)) |
 
 ### Em breve
 
-- **Audiolivro** — o romance inteiro na voz de Marcelo Rovai (OmniVoice), cerca de 5 a 6 horas, com player em cada capítulo do livro on-line.
-- **A Columbiad em 3D** — modelo do canhão gigante e do projétil, com painel de física para a sala de aula e o botão "Feu !".
 - **"A física do projétil"** — folha para imprimir, para professores.
 
 ## Como foi feito
@@ -24,6 +23,7 @@
 - **Gravuras:** os 41 desenhos e a carta de Henri de Montaut, gravados por François Pannemaker, na edição Hetzel in-8 ilustrada (1868), reproduzidos do exemplar da University of Toronto digitalizado pelo Internet Archive (domínio público).
 - **Tradução:** do francês feita pelo agente Hermes (Nous Research), rodando o modelo Qwen4-35B-A3B da Alibaba, e revisada com o Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai.
 - **Capa:** a gravura de Montaut do projétil em voo rumo à Lua (mt29).
+- **Simulador:** o modelo 3D da *Columbiad* (`simulador/index.html`) e o painel de física foram gerados pelo Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai. As medidas vêm do texto traduzido; as 17 gravuras de Montaut em `simulador/gravuras/` são as da edição de 1868. Usa three.js 0.160 (jsDelivr).
 
 ## Licença
 

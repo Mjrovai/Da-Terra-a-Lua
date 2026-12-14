@@ -12,6 +12,7 @@
 | [EPUB](downloads/Da-Terra-a-Lua.epub) · [PDF](downloads/Da-Terra-a-Lua.pdf) · [Markdown](downloads/Da-Terra-a-Lua.md) | O livro para baixar |
 | [Resumo narrado](https://mjrovai.github.io/Da-Terra-a-Lua/#video) | Vídeo de nove minutos sobre as gravuras de Montaut, algumas animadas, na voz de Marcelo Rovai — 720p no site e 1080p nas releases |
 | [A Columbiad em 3D](https://mjrovai.github.io/Da-Terra-a-Lua/simulador/?lang=pt) ([English](https://mjrovai.github.io/Da-Terra-a-Lua/simulador/?lang=en)) | O canhão e o projétil com as medidas do texto: fundição, carregamento, raio-X do projétil e o disparo até a órbita lunar, com um painel de física que confere as contas de Verne · [vídeo](https://youtu.be/XhAmltxb1NA) ([English](https://youtu.be/IIYcshPC8U4)) |
+| [Apollo 11 · a viagem de verdade](https://mjrovai.github.io/Da-Terra-a-Lua/apollo11/) ([English](https://mjrovai.github.io/Da-Terra-a-Lua/apollo11/?lang=en)) | A viagem real de 1969 em catorze atos, do lançamento ao resgate no Pacífico, com mecânica orbital calculada, fotos de época da NASA e narração na voz de Marcelo Rovai, em português e em inglês |
 | [Site em inglês](https://mjrovai.github.io/Da-Terra-a-Lua/en/) | A versão em inglês: ler o romance on-line (tradução de Louis Mercier, via Standard Ebooks), a Columbiad 3D em inglês e o resumo narrado (em breve) |
 
 ### Em breve
@@ -25,6 +26,7 @@
 - **Tradução:** do francês feita pelo agente Hermes (Nous Research), rodando o modelo Qwen4-35B-A3B da Alibaba, e revisada com o Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai.
 - **Capa:** a gravura de Montaut do projétil em voo rumo à Lua (mt29).
 - **Simulador:** o modelo 3D da *Columbiad* (`simulador/index.html`) e o painel de física foram gerados pelo Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai. As medidas vêm do texto traduzido; as 17 gravuras de Montaut em `simulador/gravuras/` são as da edição de 1868. Usa three.js 0.160 (jsDelivr).
+- **Apollo 11:** o simulador da viagem de 1969 (`apollo11/`) foi gerado localmente pelo Qwen4-35B-A3B e revisado e aprimorado pelo Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai. A narração (`apollo11/audio/pt` e `apollo11/audio/en`) é a voz de Marcelo Rovai clonada com o OmniVoice. Fotos da NASA (domínio público) e do China News Service (CC BY 4.0, via Wikimedia Commons) e gravura de Bayard e Neuville para *À Roda da Lua* (domínio público).
 
 ## Licença
 

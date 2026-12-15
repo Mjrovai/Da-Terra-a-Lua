@@ -74,13 +74,16 @@ button:hover{border-color:var(--accent)}
 .chip:hover{border-color:var(--accent);color:var(--ink)}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;touch-action:pan-y}
+@media (max-width:640px) and (orientation:portrait){canvas{aspect-ratio:4/5}}
+html{overflow-anchor:none} /* a âncora de rolagem é feita no JS (o iOS não tem a do CSS) */
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:16px;margin-top:8px}
 .legend span{display:flex;align-items:center;gap:6px}
 .sw{width:24px;height:4px;border-radius:2px;display:inline-block}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
 .kpi{border:1px solid var(--line);border-radius:10px;padding:12px}
-.kpi .n{font-family:Cambria,Georgia,serif;font-size:26px;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .n{font-family:Cambria,Georgia,serif;font-size:26px;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:480px){.kpi .n{font-size:min(26px,5vw)}}
 .kpi .l{font-size:15px;color:var(--muted)}
 .hitos{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:16px}
 .hitos .hh{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:600}
@@ -97,6 +100,7 @@ canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;touch-action:pan-y
 .ask{background:var(--accent-tint);border-left:4px solid var(--accent);padding:14px 16px;border-radius:6px;margin-top:18px;color:var(--ink)}
 .transport{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .transport .scrub{flex:1;min-width:160px}
+@media (max-width:640px){.transport{flex-wrap:nowrap}.transport .scrub{min-width:40px}#clock{white-space:nowrap;font-size:min(21px,4.6vw)!important}}
 details{margin-top:24px}
 details summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .phys-intro{font-size:16px;color:var(--muted);margin:10px 0 12px}
@@ -3125,7 +3129,10 @@ var SCRUB_STEPS = 5000; // passos da linha do tempo (1.000 daria ~0,43 s de tela
     }
     if (t < T_PRE + 1) drawDeck(INTRO_CARDS, t < T_PRE ? sc : SEGS[0].d - 0.001, SEGS[0].d, t >= T_PRE ? Math.max(0, 1 - (t - T_PRE)) : 1);
     if (tRaw > T_END) drawDeck(EPI_CARDS, tRaw - T_END, EPI_D, Math.min(1, (tRaw - T_END) / 1.2));
+    var aTop = cv.getBoundingClientRect().top;
     updateHud(t, ph, rp, mp, tRaw);
+    var aDy = cv.getBoundingClientRect().top - aTop;
+    if (aDy && aTop < window.innerHeight) window.scrollBy(0, aDy);
     sndUpdate(t);
   }
 
@@ -3295,6 +3302,7 @@ var SCRUB_STEPS = 5000; // passos da linha do tempo (1.000 daria ~0,43 s de tela
     if (snd.ctx) return true;
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
     var a = new AC(); snd.ctx = a;
     var comp = a.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4; comp.connect(a.destination);
     var master = a.createGain(); master.gain.value = 0.9; master.connect(comp); snd.master = master;
@@ -3341,6 +3349,14 @@ var SCRUB_STEPS = 5000; // passos da linha do tempo (1.000 daria ~0,43 s de tela
     return null;
   }
   if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", function () { snd.voice = pickVoice(); });
+  // iOS: um <audio> silencioso tocando põe a página na categoria "reprodução" (ignora a chave de silêncio)
+  var keep = null;
+  function sndWake() {
+    if (!snd.ctx) return;
+    if (snd.ctx.state !== "running") snd.ctx.resume();
+    if (!keep && window.Audio) { keep = new Audio("data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=="); keep.loop = true; keep.setAttribute("playsinline", ""); }
+    if (keep) { var pr = keep.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
   function hush() { if (window.speechSynthesis) speechSynthesis.cancel(); narrStop(); }
   function sndUpdate(t) { // sons contínuos: alvos suaves a cada quadro
     if (!snd.ctx) return;
@@ -3530,7 +3546,7 @@ var SCRUB_STEPS = 5000; // passos da linha do tempo (1.000 daria ~0,43 s de tela
     playing = !playing;
     setPlayBtn(playing ? "pause" : "play");
     if (snd.on && !snd.ctx) snd.on = sndInit();
-    if (snd.ctx && snd.ctx.state === "suspended") snd.ctx.resume();
+    if (snd.on) sndWake();
     if (!playing) hush();
     sndUpdate(missionOfScreen(sc));
   });
@@ -3559,8 +3575,8 @@ var SCRUB_STEPS = 5000; // passos da linha do tempo (1.000 daria ~0,43 s de tela
   bindToggle("tgLabels", function () { return showLabels; }, function (v) { showLabels = v; });
   $("tgSound").addEventListener("click", function () {
     snd.on = !snd.on && sndInit();
-    if (snd.on && snd.ctx.state === "suspended") snd.ctx.resume();
-    if (!snd.on) hush();
+    if (snd.on) sndWake();
+    if (!snd.on) { hush(); if (keep) keep.pause(); }
     this.setAttribute("aria-pressed", snd.on ? "true" : "false");
     sndUpdate(missionOfScreen(sc));
   });

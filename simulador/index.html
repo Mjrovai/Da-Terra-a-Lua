@@ -1527,7 +1527,7 @@ function setGun(state, fillY){
 }
 function resetIdle(){ setGun('ready'); setCharge(0); chargeK=0; placeProjectile('display'); crane.visible=true; cart.visible=true; channels.visible=false; smoke.visible=steam.visible=false; melt.visible=false;
   furnMat.emissiveIntensity=0; chanU.uOn.value=0; setRoar(0); fireFX.visible=false; inFlight=false; marker.visible=false; orbitLine.visible=false; updateLabelVis(); }
-function stopStage(){ stage=null; paused=false; $('stPause').textContent=L('Pausar','Pause'); inFlight=false; $('count').style.display='none'; markStep(null); if(view==='scope') setView('space'); updateLabelVis(); }
+function stopStage(){ stage=null; stageAside(false,'play'); paused=false; $('stPause').textContent=L('Pausar','Pause'); inFlight=false; $('count').style.display='none'; markStep(null); if(view==='scope') setView('space'); updateLabelVis(); }
 
 /* ---------- datas do romance ---------- */
 const MES = L(['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']);
@@ -1695,6 +1695,7 @@ const STAGES = {
 };
 function setXrayQuiet(on){ if(xray!==on){ xray=on; applyXrayLook(); $('bXray').classList.toggle('on',on); if(!on && leftPanel==='xrList') showLeft('info'); } }
 function startStage(name, chained){
+  if(!chained) stageAside(innerWidth<=760 && name!=='raiox', 'play');   // no celular, o painel recolhe durante a etapa; o botão Etapas o traz de volta
   if(!chained) { if(stage && stage.name==='fundicao') STAGES.fundicao.end.call(STAGES.fundicao); boreExp=null; inFlight=false; controls.enabled=true; marker.scale.setScalar(0.035); resetIdleFor(name); }
   labHide(); const def=STAGES[name]; stage={name, def, t:0}; paused=false; $('stPause').textContent=L('Pausar','Pause');
   markStep(name==='voo'||name==='luneta'?'fogo':name); setGrav(def.grav); $('stBar').style.width='0%';
@@ -1707,7 +1708,7 @@ function resetIdleFor(name){ marker.visible=false; orbitLine.visible=false; fire
 function updateStage(dt){
   if(!stage || paused) return; stage.t+=dt; const d=stage.def;
   if(d.update) d.update.call(d, stage.t, dt);
-  if(stage && stage.def===d && d.dur && stage.t>=d.dur && d.dur<1e8){ $('stBar').style.width='100%'; const n=stage.name; stage=null; shotLbl=null; if(d.end) d.end.call(d); if(n!=='fogo') markStep(null); }
+  if(stage && stage.def===d && d.dur && stage.t>=d.dur && d.dur<1e8){ $('stBar').style.width='100%'; const n=stage.name; stage=null; shotLbl=null; if(d.end) d.end.call(d); if(n!=='fogo') markStep(null); if(!stage) stageAside(false,'play'); }
   else if(stage && d.dur && d.dur<1e8) $('stBar').style.width = Math.min(100, stage.t/d.dur*100)+'%';
 }
 

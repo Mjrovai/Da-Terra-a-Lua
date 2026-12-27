@@ -2684,7 +2684,7 @@ Some minutes later a fourfold telegram was sent out—the first to the Naval Sec
 
 It was worded as follows:—
 
-> "In 20° 7' north lat., and 41° 37' west long., on the 12th of December, at 17 past one in the morning, the projectile of the Columbiad fell into the Pacific. Send instructions.— Blomsberry , Commander 'Susquehanna.'"
+> "In 20° 7' north lat., and 41° 37' west long., on the 12th of December, at 17 past one in the morning, the projectile of the Columbiad fell into the Pacific. Send instructions.—Blomsberry, Commander 'Susquehanna.'"
 
 Five minutes afterwards the whole town of San Francisco learned the news. Before six in the evening the different States of the Union had heard the great catastrophe; and after midnight, by the cable, the whole of Europe knew the result of the great American experiment.
 

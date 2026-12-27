@@ -15,6 +15,7 @@
 | [Apollo 11 · a viagem de verdade](https://mjrovai.github.io/Da-Terra-a-Lua/apollo11/) ([English](https://mjrovai.github.io/Da-Terra-a-Lua/apollo11/?lang=en)) | A viagem real de 1969 em catorze atos, do lançamento ao resgate no Pacífico, com mecânica orbital calculada, fotos de época da NASA e narração na voz de Marcelo Rovai, em português e em inglês |
 | [Ao Redor da Lua](https://mjrovai.github.io/Da-Terra-a-Lua/ao-redor-da-lua/) | A continuação, completa em português, com os 44 desenhos de Émile Bayard e Alphonse de Neuville: [ler on-line](https://mjrovai.github.io/Da-Terra-a-Lua/ao-redor-da-lua/ler/), [EPUB](ao-redor-da-lua/downloads/Ao-Redor-da-Lua.epub), [PDF](ao-redor-da-lua/downloads/Ao-Redor-da-Lua.pdf), [Markdown](ao-redor-da-lua/downloads/Ao-Redor-da-Lua.md) e [vídeo narrado](https://youtu.be/4I64El89yp0) de sete minutos |
 | [Site em inglês](https://mjrovai.github.io/Da-Terra-a-Lua/en/) | A versão em inglês: ler o romance on-line (tradução de Louis Mercier, via Standard Ebooks), a Columbiad 3D em inglês e o resumo narrado (em breve) |
+| [Around the Moon](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/) | A continuação em inglês, na tradução de Louis Mercier e Eleanor E. King (1874), com as gravuras de Bayard e Neuville: [ler on-line](https://mjrovai.github.io/Da-Terra-a-Lua/en/around-the-moon/read/), [EPUB](en/around-the-moon/downloads/Around-the-Moon.epub), [PDF](en/around-the-moon/downloads/Around-the-Moon.pdf) |
 
 ### Em breve
 
@@ -29,6 +30,7 @@
 - **Simulador:** o modelo 3D da *Columbiad* (`simulador/index.html`) e o painel de física foram gerados pelo Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai. As medidas vêm do texto traduzido; as 17 gravuras de Montaut em `simulador/gravuras/` são as da edição de 1868. Usa three.js 0.160 (jsDelivr). A etapa da volta à Terra foi gerada pelo Claude Opus 5.6, sob a direção dele, com três gravuras de Bayard e Neuville.
 - **Apollo 11:** o simulador da viagem de 1969 (`apollo11/`) foi gerado localmente pelo Qwen4-35B-A3B e revisado e aprimorado pelo Claude Opus 5.5, da Anthropic, sob a direção de Marcelo Rovai. A narração (`apollo11/audio/pt` e `apollo11/audio/en`) é a voz de Marcelo Rovai clonada com o OmniVoice. Fotos da NASA (domínio público) e do China News Service (CC BY 4.0, via Wikimedia Commons) e gravura de Bayard e Neuville para *À Roda da Lua* (domínio público).
 - **Ao Redor da Lua:** traduzido do francês (*Autour de la Lune*, [Projeto Gutenberg nº 46111](https://www.gutenberg.org/ebooks/46111)) e montado pelo Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai. O vídeo foi gerado pelo DeepSeek Flash e revisado pelo Claude Opus 5.6, sob a direção dele, com a voz dele clonada no OmniVoice e as gravuras animadas localmente com o LTX-2.5.
+- **Around the Moon:** texto do [Projeto Gutenberg nº 44278](https://www.gutenberg.org/ebooks/44278); livro e página montados pelo Claude Opus 5.6, da Anthropic, sob a direção de Marcelo Rovai.
 
 ## Licença
 

@@ -94,6 +94,7 @@ button.fire{background:var(--accent);color:#fff;border-color:var(--accent);font-
 .lbl.inner{border-color:var(--s1)} .lbl.inner b{color:var(--s1)}
 .lbl.sp{border-color:var(--s4);pointer-events:none} .lbl.sp b{color:var(--s4)}
 /* Etapas */
+#stNote a{color:var(--accent)}
 #stage{right:16px;bottom:84px;width:340px;padding:12px 14px}
 #stage .ph{display:flex;justify-content:space-between;align-items:baseline;padding-right:22px}
 #stage .ph span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
@@ -298,8 +299,14 @@ const G = {
   mt41:['Efeito da detonação.','Effect of the detonation.','XXVI'],
   mt42:['O diretor estava no seu posto.','The director was at his post.','XXVIII'],
   mt43:['A chegada do projétil a Stone’s-Hill.','The projectile arrives at Stone’s Hill.','XXIII'],
+  // de “Ao Redor da Lua” (Bayard e Neuville): o 4º campo marca o segundo livro
+  ar144:['Em torno do projétil.','Around the projectile.','XVIII',2],
+  ar160:['Alguns pés mais perto.','A few feet closer.','XX',2],
+  ar169:['Branco em tudo.','White all.','XXII',2],
 };
-const gText = f => { const [pt,en,cap]=G[f]; return L(`${pt} Desenho de Henri de Montaut, edição Hetzel de 1868 · cap. ${cap}.`, `${en} Drawing by Henri de Montaut, Hetzel edition of 1868 · ch. ${cap}.`); };
+const gText = f => { const [pt,en,cap,livro]=G[f];
+  if(livro===2) return L(`${pt} Desenho de Émile Bayard e Alphonse de Neuville, gravado por Hildibrand · Ao Redor da Lua, cap. ${cap}.`, `${en} Drawing by Émile Bayard and Alphonse de Neuville, engraved by Hildibrand · Around the Moon, ch. ${cap}.`);
+  return L(`${pt} Desenho de Henri de Montaut, edição Hetzel de 1868 · cap. ${cap}.`, `${en} Drawing by Henri de Montaut, Hetzel edition of 1868 · ch. ${cap}.`); };
 
 /* ======================================================================================
    Peças: título, texto e gravuras. [pt, en] em cada campo.
@@ -1476,8 +1483,10 @@ function setView(v, keepCam){
   saved[view]={p:camera.position.clone(), t:controls.target.clone()};
   view=v; fly=null;
   $('labels').style.display = v==='ground' ? '' : 'none'; labelsS.style.display = v==='ground' ? 'none' : '';
-  $('vGround').classList.toggle('on', v==='ground'); $('vSpace').classList.toggle('on', v!=='ground');
+  if(v==='sea') labelsS.style.display='none';
+  $('vGround').classList.toggle('on', v==='ground'); $('vSpace').classList.toggle('on', v==='space'||v==='scope');
   if(v==='ground'){ camera.near=0.05; camera.far=9000; controls.minDistance=1.5; controls.maxDistance=3000; }
+  else if(v==='sea'){ camera.near=0.3; camera.far=9000; controls.minDistance=4; controls.maxDistance=600; }
   else { camera.near=0.02; camera.far=8000; controls.minDistance=0.05; controls.maxDistance=2500; }
   if(v!=='scope'){ camera.fov=42; $('scope').style.display='none'; $('scopeCap').style.display='none'; controls.enabled=true; axis.visible=nRing.visible=vRing.visible=pathLine.visible=true; }
   camera.updateProjectionMatrix();
@@ -1487,7 +1496,7 @@ function setView(v, keepCam){
   updateLabelVis();
 }
 $('vGround').onclick=()=>{ if(inFlight) stopStage(); setView('ground'); };
-$('vSpace').onclick=()=>{ if(inFlight) return; setView('space'); };
+$('vSpace').onclick=()=>{ if(view==='sea') stopStage(); if(inFlight) return; setView('space'); };
 
 /* ======================================================================================
    Painel Etapas
@@ -1499,6 +1508,7 @@ $('stage').innerHTML = `<span class="pclose" id="stX" title="${L('Fechar o paine
     <button data-st="carga">2 · ${L('Carregamento','Loading')}<small>${L('cap. XXV','ch. XXV')}</small></button>
     <button data-st="raiox">3 · ${L('Raio-X do projétil','Projectile X-ray')}<small>${L('cap. XXIII','ch. XXIII')}</small></button>
     <button data-st="fogo" class="fire">4 · ${L('Fogo!','Fire!')}<small style="color:#fff;opacity:.85">${L('caps. XXVI–XXVIII','chs. XXVI–XXVIII')}</small></button>
+    <button data-st="volta" style="grid-column:1/-1">5 · ${L('A volta à Terra','The return to Earth')}<small>${L('Ao Redor da Lua, caps. XIII–XXII','Around the Moon, chs. XIII–XXII')}</small></button>
   </div>
   <div class="bar"><i id="stBar"></i></div>
   <div class="hud"><div><small id="h1l"></small><b id="h1"></b></div><div><small id="h2l"></small><b id="h2"></b></div><div><small id="h3l"></small><b id="h3"></b></div><div><small id="h4l"></small><b id="h4"></b></div></div>
@@ -1526,7 +1536,7 @@ function setGun(state, fillY){
   updateLabelVis();
 }
 function resetIdle(){ setGun('ready'); setCharge(0); chargeK=0; placeProjectile('display'); crane.visible=true; cart.visible=true; channels.visible=false; smoke.visible=steam.visible=false; melt.visible=false;
-  furnMat.emissiveIntensity=0; chanU.uOn.value=0; setRoar(0); fireFX.visible=false; inFlight=false; marker.visible=false; orbitLine.visible=false; updateLabelVis(); }
+  furnMat.emissiveIntensity=0; chanU.uOn.value=0; setRoar(0); fireFX.visible=false; inFlight=false; marker.visible=false; orbitLine.visible=false; rocket.visible=false; updateLabelVis(); }
 function stopStage(){ stage=null; stageAside(false,'play'); paused=false; $('stPause').textContent=L('Pausar','Pause'); inFlight=false; $('count').style.display='none'; markStep(null); if(view==='scope') setView('space'); updateLabelVis(); }
 
 /* ---------- datas do romance ---------- */
@@ -1545,6 +1555,92 @@ const fireCol = new THREE.Mesh(new THREE.CylinderGeometry(9,3,1,32,1,true), new 
 fireCol.position.y=0.5; fireFX.add(fireCol);
 const shock = new THREE.Mesh(new THREE.RingGeometry(0.9,1,64), new THREE.MeshBasicMaterial({color:0xffe2b0, transparent:true, opacity:.8, side:THREE.DoubleSide, depthWrite:false})); shock.rotation.x=-Math.PI/2; shock.position.y=0.4; fireFX.add(shock);
 const fireLight = new THREE.PointLight(0xffb060, 0, 3000, 1.2); fireLight.position.y=40; scene.add(fireLight);
+
+/* ======================================================================================
+   A volta (Ao Redor da Lua): foguetes no espaço e a cena do Pacífico
+   ====================================================================================== */
+const rocket = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xfff0c8, sizeAttenuation:false, depthWrite:false, transparent:true, blending:THREE.AdditiveBlending})); rocket.visible=false; space.add(rocket);
+const clk = (d,h,m=0) => (Date.UTC(1866,11,d,h,m)-T0)/1000;       // segundos desde o disparo
+// elipse em volta da Lua: do ponto neutro, por cima do polo norte, por trás e de volta (cap. XIX)
+const BK = (()=>{ const ra=DM-RN, rp=RM+50, a=(ra+rp)/2, e=(ra-rp)/(ra+rp), Ep=Math.acos(e);
+  const M=E=>E-e*Math.sin(E);
+  // horas do romance: ponto neutro 5 dez 11h, polo norte 6 dez 6h, polo sul 6 dez 18h, ponto neutro 8 dez 1h
+  const keys=[[-Math.PI,clk(5,11)],[-Ep,clk(6,6)],[Ep,clk(6,18)],[Math.PI,clk(8,1)]];
+  return { a,e,Ep, at(E){ const R=a*(1-e*Math.cos(E)), x=a*(Math.cos(E)-e), y=-a*Math.sqrt(1-e*e)*Math.sin(E);
+      let i=0; while(i<2 && E>keys[i+1][0]) i++; const [E0,c0]=keys[i],[E1,c1]=keys[i+1], u=(M(E)-M(E0))/(M(E1)-M(E0));
+      return {R, p:new THREE.Vector3(DM*K+x*K, y*K, 0), v:Math.sqrt(GMm*(2/R-1/a)), ts:lerp(c0,c1,clamp(u,0,1))}; } }; })();
+// queda do ponto neutro ao Pacífico em 96 h 17 min, o tempo do romance: a física diz com que velocidade ele teria de cruzar a linha
+const T_FALL = clk(12,1,17)-clk(8,1);
+let FALL=null;
+function fallFlight(){ if(FALL) return FALL; let lo=11.0, hi=V_STORY, F=null;
+  for(let i=0;i<34;i++){ const m=(lo+hi)/2, f=fly1D(m); if(f.tn===null || f.tn>T_FALL) lo=m; else { hi=m; F=f; } }
+  FALL={F, tn:F.tn, vN:sampleAt(F,F.tn)[1], vE:hi}; return FALL; }
+
+/* ---------- o Pacífico, em metros ---------- */
+const sea = new THREE.Scene(); sea.fog=new THREE.Fog(0x0b1524, 250, 1500);
+const seaHemi=new THREE.HemisphereLight(0x9fb8d8,0x0b1a26,0.7), seaSun=new THREE.DirectionalLight(0xbfd0ea,0.8); seaSun.position.set(-200,260,160); sea.add(seaHemi,seaSun);
+const seaStars=starPoints(2200,4200,1.5); sea.add(seaStars);
+const WAVES=[[0.055,0.020,0.9,0.85],[-0.032,0.074,1.2,0.50],[0.125,-0.090,1.8,0.22],[0.24,0.19,2.6,0.09]];
+let seaT=0; const waveH=(x,z)=>{ let h=0; for(const [kx,kz,w,a] of WAVES) h+=a*Math.sin(kx*x+kz*z+w*seaT); return h; };
+const waterGeo=new THREE.PlaneGeometry(420,420,150,150).rotateX(-Math.PI/2);
+const rippleTex=(()=>{ const t=canvasTex(256,256,(c,w,h)=>{ const img=c.createImageData(w,h); for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const X=x/w*6.2832, Y=y/h*6.2832; let v=0; for(const [a,b,f,k] of [[3,1,0,1],[-2,4,1.3,.9],[5,3,2.1,.7],[-6,5,.4,.55],[9,-4,3,.4],[4,11,5,.35],[-13,8,2,.25]]) v+=k*(1-Math.abs(Math.sin((a*X+b*Y+f+.7*Math.sin(2*X+Y))/2*2)));
+    const g=Math.min(255,v/4.15*255), i=(y*w+x)*4; img.data[i]=img.data[i+1]=img.data[i+2]=g; img.data[i+3]=255; } c.putImageData(img,0,0); }); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(30,30); t.colorSpace=THREE.NoColorSpace; return t; })();
+const waterMat=new THREE.MeshStandardMaterial({color:0x1d4a63, roughness:.38, metalness:.1, envMap:ENV, envMapIntensity:.25, bumpMap:rippleTex, bumpScale:7});
+const water=new THREE.Mesh(waterGeo,waterMat); sea.add(water);
+const farWater=new THREE.Mesh(new THREE.RingGeometry(200,4000,64).rotateX(-Math.PI/2), waterMat); farWater.position.y=-1.2; sea.add(farWater);
+function wood(c){ return new THREE.MeshStandardMaterial({color:c, roughness:.85}); }
+function rod(a,b,r,mat){ const d=b.clone().sub(a), m=new THREE.Mesh(new THREE.CylinderGeometry(r*0.75,r,d.length(),8),mat); m.position.copy(a).addScaledVector(d,.5); m.quaternion.setFromUnitVectors(V3(0,1,0),d.normalize()); return m; }
+// casco: seções transversais ao longo de x (proa em +x)
+function hullGeo(Lh,B,H,sheer){ const N=28, P=[], I=[], prof=[[1,1],[.98,.6],[.82,.2],[.35,-.12],[0,-.2]];
+  const ring=[...prof.map(([w,h])=>[w,h]), ...prof.slice(0,-1).reverse().map(([w,h])=>[-w,h])], m=ring.length;
+  for(let i=0;i<=N;i++){ const u=i/N*2-1, w=Math.pow(Math.max(0,1-Math.pow(Math.abs(u), u>0?2.6:5)),.75), y=sheer*u*u;
+    for(const [k,h] of ring) P.push(u*Lh/2+(u>0?h*Lh*0.035*u*u:0), h*H+y*(h>0?h:0), k*w*B/2); }
+  for(let i=0;i<N;i++) for(let j=0;j<m-1;j++){ const a=i*m+j,b=a+1,c=a+m,d=c+1; I.push(a,b,c,b,d,c); }
+  const dk=P.length/3; for(let i=0;i<=N;i++){ const a=i*m*3,b=(i*m+m-1)*3; P.push(P[a],P[a+1]-H*.12,P[a+2],P[b],P[b+1]-H*.12,P[b+2]); }
+  for(let i=0;i<N;i++){ const a=dk+i*2; I.push(a,a+1,a+2,a+1,a+3,a+2); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setIndex(I); g.computeVertexNormals(); return g; }
+const ship=new THREE.Group(); sea.add(ship); let bowsprit, bowStub; const lampMat=new THREE.MeshBasicMaterial({color:0xffc86a});
+(()=>{ const hm=new THREE.MeshStandardMaterial({color:0x24211f, roughness:.8, side:THREE.DoubleSide}), mm=wood(0x8a6a42), dm=wood(0x5a4632), rope=new THREE.LineBasicMaterial({color:0x3a332b});
+  ship.add(new THREE.Mesh(hullGeo(76,11.5,6.5,1.6),hm));
+  const stripe=new THREE.Mesh(new THREE.BoxGeometry(52,.5,11.62),new THREE.MeshStandardMaterial({color:0xd9cfb8,roughness:.8})); stripe.position.y=4.3; ship.add(stripe);
+  const house=new THREE.Mesh(new THREE.BoxGeometry(12,2.4,5),dm); house.position.set(-14,7,0); ship.add(house);
+  const fun=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.6,9,20),new THREE.MeshStandardMaterial({color:0x15130f,roughness:.7})); fun.position.set(-3,10.5,0); ship.add(fun);
+  for(const [x,h] of [[22,34],[3,38],[-24,30]]){ ship.add(rod(V3(x,5,0),V3(x-1,5+h,0),.45,mm));
+    for(const [f,w] of [[.42,18],[.64,14],[.84,9]]){ const y=5+h*f; ship.add(rod(V3(x+.3,y,-w/2),V3(x+.3,y,w/2),.2,mm)); const furl=rod(V3(x+.3,y+.35,-w/2.2),V3(x+.3,y+.35,w/2.2),.38,wood(0xcfc4a6)); ship.add(furl); }
+    const pts=[]; for(const z of [-5.4,5.4]) for(const dx of [-4,-2,0]) pts.push(V3(x+dx,6,z),V3(x-.8,5+h*.82,0)); ship.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),rope)); }
+  bowStub=rod(V3(34,8,0),V3(39.5,9.6,0),.42,mm); ship.add(bowStub);
+  bowsprit=new THREE.Group(); bowsprit.position.set(39.5,9.6,0); bowsprit.add(rod(V3(0,0,0),V3(14,4.1,0),.36,mm)); ship.add(bowsprit);
+  for(const x of [-28,-14,6,24]) for(const z of [-5.75,5.75]){ const l=new THREE.Mesh(new THREE.SphereGeometry(.28,8,6),lampMat); l.position.set(x,5.2,z*Math.min(1,1.03-Math.abs(x)/160)); ship.add(l); } })();
+const shipSmoke=puffs(90,0x3a3a3c,9,.35); sea.add(shipSmoke);
+const flagTex=canvasTex(190,100,(c,w,h)=>{ for(let i=0;i<13;i++){ c.fillStyle=i%2?'#efe9dc':'#a8323a'; c.fillRect(0,i*h/13,w,h/13+1); } c.fillStyle='#2b3a67'; c.fillRect(0,0,w*.4,h*7/13); c.fillStyle='#efe9dc'; for(let y=0;y<5;y++) for(let x=0;x<7;x++) c.fillRect(6+x*10,5+y*10,3,3); });
+// o projétil boiando, com o pavilhão içado e a vigia quebrada
+const buoy=new THREE.Group(); sea.add(buoy); const buoyBody=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({color:0xc9ced4,roughness:.32,metalness:.85,envMap:ENV,envMapIntensity:.9,side:THREE.DoubleSide})); buoy.add(buoyBody);
+const flag=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1,16,1).translate(.95,0,0),new THREE.MeshStandardMaterial({map:flagTex,side:THREE.DoubleSide,roughness:.9}));
+const flagPole=rod(V3(0,0,0),V3(0,2,0),.035,wood(0x6a5236)), port=new THREE.Mesh(new THREE.CircleGeometry(.24,24),new THREE.MeshBasicMaterial({color:0x0c0a08})), portRim=new THREE.Mesh(new THREE.TorusGeometry(.26,.04,8,28),wood(0x6d6f72)); buoy.add(flag,flagPole,port,portRim);
+function buildBuoy(){ const {H,HC}=SHAPES[SHAPE], pts=[new THREE.Vector2(0.001,0)]; for(let i=0;i<=40;i++){ const y=H*i/40; pts.push(new THREE.Vector2(Math.max(.001,outerR(y,SHAPE)),y)); } pts.push(new THREE.Vector2(.001,H));
+  buoyBody.geometry.dispose(); buoyBody.geometry=new THREE.LatheGeometry(pts,48); flagPole.position.y=H+.9; flag.position.set(0,H+1.35,0);
+  const y=HC-.38; port.position.set(0,y,RO+.012); portRim.position.set(0,y,RO+.01); buoy.userData.sink=H-1.95; }   // emerge cerca de 1,9 m: a vigia fica acima das ondas
+// escaleres
+const boats=[0,1].map(i=>{ const g=new THREE.Group(), h=new THREE.Mesh(hullGeo(8,2.1,1,.35),new THREE.MeshStandardMaterial({color:0x6a4a2c,roughness:.9,side:THREE.DoubleSide})); g.add(h); g.userData.oars=[];
+  for(let k=0;k<5;k++){ const b=new THREE.Mesh(new THREE.CapsuleGeometry(.24,.55,4,8),wood([0x28324a,0x3a3430,0x4a2f28][k%3])); b.position.set(-2.4+k*1.15,1.25,(k%2?.3:-.3)); const hd=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),wood(0xc79a78)); hd.position.set(b.position.x,1.92,b.position.z); g.add(b,hd); }
+  for(let k=0;k<4;k++) for(const sd of [-1,1]){ const o=new THREE.Group(); o.position.set(-1.9+k*1.15,1,sd*.8); o.add(rod(V3(0,.1,0),V3(0,-.8,sd*2.3),.045,wood(0xb58c5a))); g.add(o); g.userData.oars.push(o); }
+  sea.add(g); return g; });
+// bola de fogo, rastro, coluna de água
+const fireball=new THREE.Group(), fbCore=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffb060,depthWrite:false,transparent:true,blending:THREE.AdditiveBlending,fog:false})); fbCore.scale.setScalar(46); fireball.add(fbCore); const fbLight=new THREE.PointLight(0xff9a40,0,900,1.3); fireball.add(fbLight); sea.add(fireball);
+const trail=new THREE.Mesh(new THREE.CylinderGeometry(.6,7,1,20,1,true),new THREE.MeshBasicMaterial({color:0xff9a4a,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false})); sea.add(trail);
+const HIT=V3(50,0,0), FROM=V3(-95,430,-330), SPL=900, spGeo=new THREE.BufferGeometry(); spGeo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(SPL*3),3));
+const splash=new THREE.Points(spGeo,new THREE.PointsMaterial({map:puffTex,color:0xb9cbd6,size:10,transparent:true,opacity:.3,depthWrite:false})); splash.frustumCulled=false; sea.add(splash);
+const spV=(()=>{ const q=rng(77), o=[]; for(let i=0;i<SPL;i++){ const a=q()*6.283, w=q(); o.push([Math.cos(a)*(1+w*w*15),6+Math.pow(q(),1.6)*34*(1-w*.45),Math.sin(a)*(1+w*w*15)]); } return o; })();
+// em telas estreitas a câmera recua, para o quadro caber
+function seaCam(tg,pos){ const k=clamp(1.15*innerHeight/freeArea().freeW,1,2.3); controls.target.copy(tg); camera.position.copy(tg).add(pos.sub(tg).multiplyScalar(k)); camera.position.y=Math.max(camera.position.y,3); water.position.z=farWater.position.z=Math.max(0,camera.position.z-110); }
+function seaMode(day){ const c=day?0x9dbdd2:0x0b1524; sea.background=new THREE.Color(c); sea.fog.color.set(c); seaStars.visible=!day; seaHemi.intensity=day?1.3:.55; seaSun.intensity=day?2.6:.7; seaSun.color.set(day?0xfff2da:0xbfd0ea); waterMat.color.set(day?0x2b5568:0x16394e);
+  waterMat.envMapIntensity=day?.5:.12; lampMat.color.set(day?0x4a4438:0xffc86a); buoy.visible=day; boats.forEach(b=>b.visible=day); fireball.visible=trail.visible=splash.visible=false; fbLight.intensity=0; }
+function stepSea(dt){ if(paused) dt=0; seaT+=dt; rippleTex.offset.set(seaT*.02,seaT*.013); const a=waterGeo.attributes.position; for(let i=0;i<a.count;i++){ const x=a.getX(i), z=a.getZ(i); a.setY(i, waveH(x,z+water.position.z)*(1-smooth(150,205,Math.max(Math.abs(x),Math.abs(z)))) - 1.2*smooth(150,205,Math.max(Math.abs(x),Math.abs(z)))); } a.needsUpdate=true; waterGeo.computeVertexNormals();
+  ship.position.y=waveH(ship.position.x,ship.position.z)*.4; ship.rotation.z=.012*Math.sin(seaT*.7); ship.rotation.x=.03*Math.sin(seaT*.55+1);
+  if(dt) stepPuffs(shipSmoke,dt,()=>{ const q=ship.localToWorld(V3(-3,15.5,0)); return [q.x+Math.random()-.5,q.y,q.z+Math.random()-.5]; },4);
+  if(buoy.visible){ buoy.position.y=waveH(buoy.position.x,buoy.position.z)*.8-buoy.userData.sink; buoy.rotation.set(.07*Math.sin(seaT*.9),0,.08*Math.sin(seaT*.75+1));
+    const f=flag.geometry.attributes.position; for(let i=0;i<f.count;i++){ const x=f.getX(i); f.setZ(i,.16*x*Math.sin(x*4-seaT*6)); } f.needsUpdate=true;
+    for(const b of boats){ b.position.y=waveH(b.position.x,b.position.z)*.85-.15; b.rotation.z=.05*Math.sin(seaT+b.position.x); for(const o of b.userData.oars) o.rotation.y=.45*Math.sin(seaT*2.4); } } }
 
 /* ---------- etapas ---------- */
 const STAGES = {
@@ -1686,25 +1782,78 @@ const STAGES = {
       $('scope').style.display='block'; $('scopeCap').style.display='block'; axis.visible=nRing.visible=vRing.visible=pathLine.visible=false;
       $('scopeCap').innerHTML=L('Long’s Peak · 12 de dezembro, 20h47 · espelho de 16 pés','Long’s Peak · December 12, 8:47 p.m. · 16-foot mirror');
       hud([[L('Data','Date'),L('12 dez','Dec 12')],[L('Hora','Time'),L('20:47','8:47 p.m.')],[L('Espelho','Mirror'),'4,88 m'.replace(',',EN?'.':',')],[L('Menor detalhe','Smallest detail'),L('≈ 50 m','≈ 50 m')]]);
-      note(L('Belfast e J.-T. Maston avistam o projétil em volta da Lua, já em quarto minguante (cap. XXVIII). O ponto brilhante está muito aumentado: na escala real, 2,7 m a esta distância ficariam 18 vezes abaixo do que o espelho consegue separar (Física, cartão 6).','Belfast and J.-T. Maston spot the projectile circling the Moon, already in its last quarter (ch. XXVIII). The bright dot is greatly enlarged: at true scale, 2.7 m at this distance would be 18 times below what the mirror can resolve (Physics, card 6).'));
+      note(L('Belfast e J.-T. Maston avistam o projétil em volta da Lua, já em quarto minguante (cap. XXVIII). O ponto brilhante está muito aumentado: na escala real, 2,7 m a esta distância ficariam 18 vezes abaixo do que o espelho consegue separar (Física, cartão 6). O romance seguinte conta que não era assim: veja a <b>etapa 5</b>.','Belfast and J.-T. Maston spot the projectile circling the Moon, already in its last quarter (ch. XXVIII). The bright dot is greatly enlarged: at true scale, 2.7 m at this distance would be 18 times below what the mirror can resolve (Physics, card 6). The next novel tells a different story: see <b>stage 5</b>.'));
       this.t0=0; },
     update(t){ const a=9000, e=0.30, Tp=2*Math.PI*Math.sqrt(a*a*a/GMm), Mn=2*Math.PI*(t*1800/Tp); let E=Mn; for(let k=0;k<6;k++) E=E-(E-e*Math.sin(E)-Mn)/(1-e*Math.cos(E));
       const th=2*Math.atan(Math.sqrt((1+e)/(1-e))*Math.tan(E/2)), R=a*(1-e*e)/(1+e*Math.cos(th));
       marker.position.set(DM*K+R*K*Math.sin(th), 0, R*K*Math.cos(th)); marker.scale.setScalar(0.007); $('stBar').style.width='100%'; },
     end(){ marker.scale.setScalar(0.035); controls.enabled=true; } },
+
+  volta:{ dur:1e9, grav:'ar144', ph:0, setup(){
+      setXrayQuiet(false); if(leftPanel==='info' && innerWidth<1500) showLeft(null);
+      if(view==='space') setView('space',true); else setView('space'); inFlight=true; pathCount=0; pathGeo.setDrawRange(0,0); marker.visible=true; marker.scale.setScalar(.035); this.ph=0; fallFlight();
+      const pts=[]; for(let k=0;k<=240;k++) pts.push(BK.at(-Math.PI+k/240*Math.PI*2).p); orbitLine.geometry.setFromPoints(pts); orbitLine.visible=true;
+      controls.target.set(DM*K-18,0,0); camera.position.set(DM*K-22,12,-50);
+      note(L('Em <i>Ao Redor da Lua</i>, a história é contada de dentro do projétil. Um bólido desviou a rota, e ele não acerta a Lua: passa por cima do polo norte, mergulha na sombra e dá a volta por trás.','In <i>Around the Moon</i>, the story is told from inside the projectile. A bolide bent its course, and it misses the Moon: it passes over the north pole, plunges into the shadow, and swings around the far side.')); },
+    update(t){ const B1=17, B2=5, B3=17, F=FALL; let ts, v, p, h3;
+      const say=(n,html)=>{ if(this.ph<n){ this.ph=n; note(html); } };
+      if(t<B1){ const E=lerp(-Math.PI,Math.PI,t/B1), q=BK.at(E); ({ts,v,p}=q); h3=[L('Altura sobre a Lua','Above the Moon'),nf(q.R-RM,0)+' km'];
+        if(E>-BK.Ep) say(1,L('Lado oculto: frio e escuridão. Verne põe o projétil a menos de 50 km do polo norte e a menos de 60 km do polo sul. Uma elipse assim bateria no lado oculto; aqui, ela passa a 50 km do solo atrás da Lua e mais alto sobre os polos.','The far side: cold and darkness. Verne puts the projectile less than 50 km from the north pole and less than 60 km from the south pole. An ellipse like that would run into the ground on the far side; here it passes 50 km above the ground behind the Moon, and higher over the poles.'));
+        if(E>BK.Ep) say(2,L('De volta à luz, às 18 h de 6 de dezembro: Tycho e as montanhas do sul. Barbicane entende que a curva é fechada, uma elipse que leva de volta ao ponto neutro. Os viajantes resolvem usar os foguetes para cair na Lua.','Back in the light at 6 p.m. on December 6: Tycho and the southern mountains. Barbicane understands that the curve is closed, an ellipse that leads back to the neutral point. The travelers decide to use the rockets to fall onto the Moon.')); }
+      else if(t<B1+B2){ const f=t-B1; ts=clk(8,1); p=new THREE.Vector3(RN*K,0,0); v=F.vN; h3=[L('Distância da Terra','From Earth'),nf((RN-RE)/1000,0)+L(' mil km',' thousand km')];
+        say(3,L(`Ponto neutro, 8 de dezembro, 1 h da manhã: Ardan acende os foguetes, sem ruído, porque lá fora não há ar. Mas o projétil não estava parado, como Barbicane contava, e passa a linha. Para cair em 96 h 17 min, a física pede que ele a cruze a uns <b>${nf(F.vN*1000,0)} m/s</b>.`,`Neutral point, December 8, 1 a.m.: Ardan lights the rockets, without a sound, because there is no air outside. But the projectile was not at rest, as Barbicane had expected, and it crosses the line. For a fall of 96 h 17 min, physics needs it to cross at about <b>${nf(F.vN*1000,0)} m/s</b>.`));
+        rocket.visible = f>1.2 && f<3.4; rocket.position.copy(p); rocket.scale.setScalar(.085*Math.sin(Math.PI*clamp((f-1.2)/2.2,0,1))*(.85+.15*Math.sin(f*40))+.001); }
+      else { rocket.visible=false; const u=Math.min(1,(t-B1-B2)/B3), left=F.tn*Math.pow(1-u,1.5), [rr,vv]=sampleAt(F.F,left); ts=clk(8,1)+(F.tn-left); v=vv; p=new THREE.Vector3(rr*K,0,0); h3=[L('Distância da Terra','From Earth'),nf((rr-RE)/1000,0)+L(' mil km',' thousand km')];
+        say(4,L('A queda: o projétil torna a passar por todos os pontos da ida, agora em direção à Terra. São quatro dias, e quase toda a velocidade vem no fim.','The fall: the projectile passes again through every point of the outward trip, now toward the Earth. It takes four days, and nearly all the speed comes at the end.'));
+        if(u>.6) say(5,L(`Verne dá 16.000 m/s na chegada, 57.600 km/h (o original diz “léguas” por engano). A física, sem contar o ar, dá <b>${nf(F.vE,2)} km/s</b>: a mesma velocidade da saída, porque a queda é a subida ao contrário.`,`Verne gives 16,000 m/s on arrival, 57,600 km/h (the original says “leagues” by mistake). Physics, leaving out the air, gives <b>${nf(F.vE,2)} km/s</b>: the same speed as at departure, because the fall is the climb in reverse.`));
+        if(u>=1){ startStage('mar',true); return; } }
+      marker.position.copy(p); pathPush(p);
+      const freeW=freeArea().freeW, half=THREE.MathUtils.degToRad(camera.fov/2), asp=Math.max(.5,freeW/innerHeight);
+      if(!camFree){
+        if(t<B1+B2-.5){ const d=Math.max(25/(Math.tan(half)*asp),34); controls.target.lerp(V3(DM*K-18,0,0),.06); camera.position.lerp(V3(DM*K-22,d*.25,-d*.97),.05); }
+        else if(t<B1+B2+B3*.72){ const d=DM*K*.62/(Math.tan(half)*asp); controls.target.lerp(V3(DM*K*.5,0,0),.04); camera.position.lerp(V3(DM*K*.5,d*.36,-d*.93),.035); }
+        else { controls.target.lerp(V3(6,0,0),.05); camera.position.lerp(V3(20,14,-46),.035); } }
+      hud([[L('Data','Date'),dateStr(ts)],[L('Hora','Time'),timeStr(ts)],h3,[L('Velocidade','Speed'), v<1 ? nf(v*1000,0)+' m/s' : nf(v,2)+' km/s']]);
+      $('stBar').style.width=Math.min(100,t/(B1+B2+B3)*70)+'%'; } },
+
+  mar:{ dur:1e9, grav:'ar160', ph:0, setup(){
+      buildBuoy(); setView('sea',true); inFlight=true; marker.visible=false; orbitLine.visible=false; seaMode(false); this.ph=0; bowsprit.visible=true; bowsprit.position.set(39.5,9.6,0); bowsprit.rotation.set(0,0,0); ship.position.set(0,0,0); ship.rotation.y=0; fireball.visible=trail.visible=true; fireball.position.copy(FROM);
+      seaCam(V3(28,34,0),V3(66,9,112)); camera.position.y=Math.min(camera.position.y,9); camera.lookAt(controls.target);
+      hud([[L('Data','Date'),L('12 dez','Dec 12')],[L('Hora','Time'),timeStr(clk(12,1,17))],[L('Latitude','Latitude'),'27°7′ N'],[L('Longitude (Washington)','Longitude (Washington)'),L('41°37′ O','41°37′ W')]]);
+      note(L('Pacífico, a cem léguas da costa americana. A corveta <i>Susquehanna</i> mede a profundidade do mar quando um silvo atravessa a noite: uma bola de fogo cai do céu.','The Pacific, a hundred leagues off the American coast. The corvette <i>Susquehanna</i> is sounding the depth of the sea when a hiss crosses the night: a ball of fire falls from the sky.')); },
+    update(t){ const TI=4.2, TD=11; if(view!=='sea'){ stopStage(); return; }
+      if(t<TI){ const k=Math.pow(t/TI,1.7), q=FROM.clone().lerp(HIT,k); fireball.position.copy(q); const d=FROM.clone().sub(HIT).normalize(), len=20+210*smooth(0,1,k); trail.scale.set(.5+k*.5,len,.5+k*.5); trail.position.copy(q).addScaledVector(d,len/2); trail.quaternion.setFromUnitVectors(V3(0,-1,0),d);
+        fbLight.intensity=1.3e4*k; setRoar(k); if(!camFree) controls.target.lerp(V3(38,lerp(40,12,k),0),.05); }
+      else if(t<TD){ const f=t-TI;
+        if(this.ph<1){ this.ph=1; boom(1); setRoar(0); fireball.visible=trail.visible=false; splash.visible=true;
+          note(L('Uma hora e dezessete da manhã. O projétil quebra o gurupés, o mastro da proa, e some nas ondas. <b>Alguns pés mais perto</b>, e a corveta ia a pique. O oficial grita: são eles que voltam! A sonda acabava de medir 21.762 pés de fundo.','Seventeen minutes past one in the morning. The projectile snaps the bowsprit and vanishes into the waves. <b>A few feet closer</b>, and the corvette would have gone down. They are back! The sounding line had just measured a depth of 21,762 feet.')); }
+        fbLight.position.set(0,6,0); fireball.position.copy(HIT); fbLight.intensity=0; $('flash').style.opacity=String(.75*(1-smooth(0,.5,f)));
+        const a=spGeo.attributes.position; for(let i=0;i<SPL;i++){ const w=spV[i]; a.setXYZ(i,HIT.x+w[0]*f*.8,Math.max(-3,w[1]*f-9.8*f*f*.8),HIT.z+w[2]*f*.8); } a.needsUpdate=true; splash.material.opacity=.3*(1-smooth(2.4,4.6,f));
+        bowsprit.position.y=9.6-Math.max(0,4.9*f*f*.55); bowsprit.position.x=39.5+f*1.2; bowsprit.rotation.z=-f*1.1; if(f>1.9) bowsprit.visible=false;
+        if(f>5.6) $('flash').style.opacity=String(smooth(5.6,6.8,f)); }
+      else { const f=t-TD, u=smooth(0,11,f); 
+        if(this.ph<2){ this.ph=2; seaMode(true); setGrav('ar169'); ship.position.set(-72,0,-105); ship.rotation.y=-.35; buoy.position.set(0,0,0); boats[0].position.set(-27,0,9); boats[1].position.set(-34,0,-6); camFree=false; seaCam(V3(-2,1.4,0),V3(8,3.6,15));
+          hud([[L('Data','Date'),L('29 dez','Dec 29')],[L('Hora','Time'),L('manhã','morning')],[L('Peso do projétil','Projectile weight'),L('19.250 lb','19,250 lb')],[L('Água deslocada','Water displaced'),L('56.000 lb','56,000 lb')]]);
+          note(L('Procuram o projétil no fundo do mar de 23 a 28 de dezembro. Nada. No dia 29, já de partida, um marinheiro avista uma boia com a bandeira dos Estados Unidos. É o projétil: pesa menos que a água que desloca, então <b>boia</b>.','From December 23 to 28 they search for the projectile on the seafloor. Nothing. On the 29th, already leaving, a sailor sights a buoy flying the flag of the United States. It is the projectile: it weighs less than the water it displaces, so it <b>floats</b>.')); }
+        $('flash').style.opacity=String(1-smooth(0,1.4,f));
+        boats[0].position.x=lerp(-27,-5.9,u); boats[0].position.z=lerp(9,2.2,u); boats[0].rotation.y=.25*(1-u); boats[1].position.x=lerp(-34,-12,u); boats[1].position.z=lerp(-6,-4.5,u);
+        if(f>12 && this.ph<3){ this.ph=3; note(L('Pela vigia quebrada ouve-se a voz de Michel Ardan: <span class="serif"><i>“Branco em tudo, Barbicane, branco em tudo!”</i></span> Os três jogavam dominó (cap. XXII). Leia o fim em <a href="../ao-redor-da-lua/ler/">Ao Redor da Lua</a>.','Through the broken window comes the voice of Michel Ardan. Barbicane, Ardan, and Nicholl were playing dominoes (ch. XXII). See <a href="https://youtu.be/4I64El89yp0" target="_blank" rel="noopener">the story on video</a>, with English subtitles.')); }
+        if(f>15){ $('stBar').style.width='100%'; inFlight=false; stage=null; markStep(null); stageAside(false,'play'); return; } }
+      $('stBar').style.width=Math.min(100,70+t/26*30)+'%'; } },
 };
 function setXrayQuiet(on){ if(xray!==on){ xray=on; applyXrayLook(); $('bXray').classList.toggle('on',on); if(!on && leftPanel==='xrList') showLeft('info'); } }
 function startStage(name, chained){
   if(!chained) stageAside(innerWidth<=760 && name!=='raiox', 'play');   // no celular, o painel recolhe durante a etapa; o botão Etapas o traz de volta
+  if(!chained && name!=='volta' && view==='sea') setView('ground');
   if(!chained) { if(stage && stage.name==='fundicao') STAGES.fundicao.end.call(STAGES.fundicao); boreExp=null; inFlight=false; controls.enabled=true; marker.scale.setScalar(0.035); resetIdleFor(name); }
   labHide(); const def=STAGES[name]; stage={name, def, t:0}; paused=false; $('stPause').textContent=L('Pausar','Pause');
-  markStep(name==='voo'||name==='luneta'?'fogo':name); setGrav(def.grav); $('stBar').style.width='0%';
+  markStep(name==='voo'||name==='luneta'?'fogo':name==='mar'?'volta':name); setGrav(def.grav); $('stBar').style.width='0%';
   camFree=false; fly=null; shotLbl=null; def.cam0={tg:controls.target.clone(), pos:camera.position.clone()}; def.keys=null;
   if(def.cam && leftPanel && innerWidth<1500) showLeft(null);   // abre espaço; o botão Ficha técnica traz o painel de volta
   def.setup.call(def); updateLabelVis();
 }
 function resetIdleFor(name){ marker.visible=false; orbitLine.visible=false; fireFX.visible=false; fireLight.intensity=0; $('flash').style.opacity='0'; $('count').style.display='none';
-  for(const k of ['fundicao','carga','fogo','voo','luneta']){ const d=STAGES[k]; d.shot=false; d.f1=false; d.fired=false; d.n=-1; d.nN=false; d.curve=null; } }
+  rocket.visible=false; for(const k of ['fundicao','carga','fogo','voo','luneta','volta','mar']){ if(STAGES[k].ph!==undefined) STAGES[k].ph=0; const d=STAGES[k]; d.shot=false; d.f1=false; d.fired=false; d.n=-1; d.nN=false; d.curve=null; } }
 function updateStage(dt){
   if(!stage || paused) return; stage.t+=dt; const d=stage.def;
   if(d.update) d.update.call(d, stage.t, dt);
@@ -1781,6 +1930,7 @@ function loop(now){
   shiftView(dt);
   markerLbl.visible = labelsOn && view!=='ground' && marker.visible;   // o CSS2D não herda a visibilidade do pai
   if(view==='ground'){ renderer.render(scene,camera); lrG.render(scene,camera); }
+  else if(view==='sea'){ stepSea(dt); renderer.render(sea,camera); }
   else { renderer.render(space,camera); lrS.render(space,camera); }
   if(first){ first=false; $('load').style.opacity='0'; setTimeout(()=>$('load').remove(),900); }
   requestAnimationFrame(loop);
@@ -1802,11 +1952,11 @@ note(L('Escolha uma etapa. <b>Fogo!</b> carrega o canhão, se for preciso, e dis
 idleHud();
 if(innerWidth>760) $('hint').style.display='block'; else showLeft(null);
 // ?debug=1: avança o relógio da animação (para conferir as etapas numa aba em segundo plano)
-if(new URLSearchParams(location.search).has('debug')) window.__col = { advance(sec){ for(let t=0;t<sec;t+=0.05){ updateStage(0.05); stepBoreExp(0.05); stepFly(0.05); } controls.update(); shiftView(1); if(view==='ground'){ renderer.render(scene,camera); lrG.render(scene,camera); } else { renderer.render(space,camera); lrS.render(space,camera); } }, cam:()=>({p:camera.position.toArray().map(Math.round), shift:viewShift}),
+if(new URLSearchParams(location.search).has('debug')) window.__col = { advance(sec){ for(let t=0;t<sec;t+=0.05){ updateStage(0.05); stepBoreExp(0.05); stepFly(0.05); } controls.update(); shiftView(1); if(view==='ground'){ renderer.render(scene,camera); lrG.render(scene,camera); } else if(view==='sea'){ stepSea(0.05); renderer.render(sea,camera); } else { renderer.render(space,camera); lrS.render(space,camera); } }, cam:()=>({p:camera.position.toArray().map(Math.round), shift:viewShift}),
   stage:()=>stage&&{name:stage.name,t:stage.t}, view:()=>view,
   proj:()=>proj.position.toArray().map(v=>Math.round(v*100)/100),
   look:(p,t)=>{ camera.position.set(p[0],p[1],p[2]); controls.target.set(t[0],t[1],t[2]); controls.update();
-    const sc=(view==='ground'?scene:space); renderer.render(sc,camera); (view==='ground'?lrG:lrS).render(sc,camera); } };
+    const sc=(view==='ground'?scene:view==='sea'?sea:space); renderer.render(sc,camera); if(view!=='sea') (view==='ground'?lrG:lrS).render(sc,camera); } };
 requestAnimationFrame(loop);
 </script>
 </body>
